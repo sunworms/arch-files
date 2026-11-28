@@ -61,6 +61,7 @@ linux-firmware
 localsend
 lsd
 man-db
+mate-polkit
 melonds-git
 mesa
 mgba-qt

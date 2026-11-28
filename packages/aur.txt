@@ -3,5 +3,4 @@ decman
 elan-lean-bin
 niri-float-sticky
 qwarp
-soteria-bin
 xdg-desktop-portal-termfilechooser
