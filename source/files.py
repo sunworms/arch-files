@@ -30,3 +30,4 @@ decman.symlinks["/usr/bin/xdg-terminal-exec"] = "/usr/bin/foot"
 decman.symlinks[f"{HOME}/.face"] = str(Path("../face").resolve())
 decman.symlinks[f"{HOME}/.arch.svg"] = str(Path("../pfps/arch.svg").resolve())
 decman.symlinks[f"{CONFIG}/yazi/package.toml"] = str(Path("../config/symlinks/yazi-package.toml").resolve())
+decman.symlinks[f"{CONFIG}/xfce4"] = str(Path("../config/symlinks/xfce4").resolve())

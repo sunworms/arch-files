@@ -1,5 +1,6 @@
-spawn-at-startup "vibepanel"
+spawn-at-startup "xfce4-panel"
 spawn-at-startup "awww-daemon"
+spawn-at-startup "/usr/lib/mate-polkit/polkit-mate-authentication-agent-1"
 spawn-at-startup "copyq"
 spawn-at-startup "wl-clip-persist" "--clipboard" "regular"
 spawn-sh-at-startup "sleep 1 && qwarp --start-minimized"
@@ -56,6 +57,9 @@ binds {
     Mod+V hotkey-overlay-title="Clipboard" {
         spawn "copyq" "toggle"
     }
+    Mod+Escape hotkey-overlay-title="Logout Menu" {
+        spawn "~/.local/bin/fuzzel-logout-menu"
+    }
     XF86Launch5 hotkey-overlay-title="Lock the Screen" {
         spawn "gtklock"
     }
@@ -77,31 +81,31 @@ binds {
     }
 
     XF86AudioRaiseVolume allow-when-locked=true {
-        spawn "vibepanel" "volume" "inc";
+        spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%+";
     }
     XF86AudioLowerVolume allow-when-locked=true {
-        spawn "vibepanel" "volume" "dec";
+        spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-";
     }
     XF86AudioMute allow-when-locked=true {
-        spawn "vibepanel" "volume" "toggle-mute"
+        spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle";
     }
     XF86AudioMicMute allow-when-locked=true {
         spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"
     }
     XF86AudioPlay allow-when-locked=true {
-        spawn "vibepanel" "media" "play-pause"
+        spawn "playerctl" "play-pause"
     }
     XF86AudioNext allow-when-locked=true {
-        spawn "vibepanel" "media" "next"
+        spawn "playerctl" "next"
     }
     XF86AudioPrev allow-when-locked=true {
-        spawn "vibepanel" "media" "previous"
+        spawn "playerctl" "previous"
     }
     XF86MonBrightnessUp allow-when-locked=true {
-        spawn "vibepanel" "brightness" "inc";
+        spawn "brightnessctl" "set" "+5%";
     }
     XF86MonBrightnessDown allow-when-locked=true {
-        spawn "vibepanel" "brightness" "down";
+        spawn "brightnessctl" "set" "5%-";
     }
 
     Print {

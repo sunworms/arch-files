@@ -4,12 +4,12 @@ awww
 azahar-git
 base
 base-devel
-bat
 bc
+blueman
 bluez
 bluez-utils
+brightnessctl
 btrfs-progs
-cava
 chaotic-keyring
 chaotic-mirrorlist
 chromium-widevine
@@ -44,7 +44,6 @@ gtklock
 gvfs-mtp
 helium-browser-bin
 hyfetch
-hyprpicker
 imagemagick
 imv
 intel-media-driver
@@ -66,7 +65,6 @@ melonds-git
 mesa
 mgba-qt
 mpv
-mpvpaper
 ncdu
 neovim-git
 networkmanager
@@ -75,6 +73,7 @@ noto-fonts
 noto-fonts-cjk
 noto-fonts-emoji
 otf-latin-modern
+pavucontrol
 pcsx2-git
 pipewire
 pipewire-alsa
@@ -83,9 +82,7 @@ pipewire-pulse
 poppler
 qbittorrent-git
 qt5-wayland
-qt5ct
 qt6-wayland
-qt6ct
 rate-mirrors
 rclone
 resvg
@@ -101,7 +98,6 @@ sudo
 swayidle
 systemd
 terminus-font
-tesseract
 tinymist
 tree-sitter-cli
 ttf-d2coding-nerd
@@ -114,7 +110,6 @@ uv
 volantes-cursors
 vulkan-intel
 websocat
-wf-recorder
 wireplumber
 wl-clip-persist
 wl-clipboard
@@ -122,6 +117,10 @@ wl-mirror
 wpa_supplicant
 xdg-desktop-portal-gnome
 xdg-desktop-portal-gtk
+xfce4-battery-plugin
+xfce4-notifyd
+xfce4-panel
+xfce4-pulseaudio-plugin
 xorg-server
 xorg-xhost
 xorg-xinit
