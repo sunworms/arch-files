@@ -5,9 +5,11 @@ from pathlib import Path
 USER = "sunny"
 HOME = f"/home/{USER}"
 CONFIG = f"{HOME}/.config"
+SHARE = f"{HOME}/.local/share"
 
 decman.directories[f"{CONFIG}"] = Directory(source_directory="../config/dot-config", owner=USER)
 
+decman.directories[f"{SHARE}"] = Directory(source_directory="../config/dot-share", owner=USER)
 
 SYSTEM_SRC = Path("../config/system")
 

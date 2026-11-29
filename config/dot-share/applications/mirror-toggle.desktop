@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Toggle Display Mirroring
+Comment=Toggle wl-mirror presentation screen
+Exec=/home/sunny/.local/bin/mirror-toggle
+Icon=mirror-toggle
+Terminal=false
+Categories=Utility;
