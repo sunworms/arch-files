@@ -4,7 +4,7 @@ spawn-at-startup "/usr/lib/mate-polkit/polkit-mate-authentication-agent-1"
 spawn-at-startup "copyq"
 spawn-at-startup "wl-clip-persist" "--clipboard" "regular"
 spawn-sh-at-startup "while ! busctl --user list 2>/dev/null | grep -q 'StatusNotifierWatcher'; do sleep 0.2; done; qwarp --start-minimized"
-spawn-sh-at-startup "swayidle -w timeout 600 'gtklock -d' timeout 300 'niri msg action power-off-monitors' after-resume 'niri msg action power-on-monitors' before-sleep 'gtklock -d'"
+spawn-sh-at-startup "swayidle -w timeout 300 'gtklock -d' timeout 200 'niri msg action power-off-monitors' after-resume 'niri msg action power-on-monitors' before-sleep 'gtklock -d'"
 spawn-sh-at-startup "kanata --cfg ~/.config/kanata/config.kbd"
 spawn-sh-at-startup "niri-float-sticky -title '^Picture-in-Picture$|^Picture in picture$'"
 
