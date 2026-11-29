@@ -43,6 +43,7 @@
     <property name="plugin-6" type="string" value="systray">
       <property name="square-icons" type="bool" value="true"/>
       <property name="known-items" type="array">
+        <value type="string" value="com.dec05eba.gpu_screen_recorder"/>
         <value type="string" value="blueman"/>
         <value type="string" value="CopyQ_copyq"/>
         <value type="string" value="copyq"/>
