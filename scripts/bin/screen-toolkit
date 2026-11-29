@@ -4,9 +4,9 @@ REC_DIR="$HOME/Videos"
 REC_FILE="$REC_DIR/recording_$(date +'%Y-%m-%d_%H-%M-%S').mp4"
 
 if pgrep -x "wl-screenrec" > /dev/null; then
-    SELECTION=$(echo -e "🎨 Color Picker\n✏️ Annotate\n🔤 OCR (Copy Text)\n📷 QR Code Scanner\n🛑 Stop Recording" | fuzzel --dmenu -i -p "Screen Toolkit:   ")
+    SELECTION=$(echo -e "🎨 Color Picker\n✏️ Annotate\n🔤 OCR (Copy Text)\n📷 QR Code Scanner\n🔍 Google Lens\n🛑 Stop Recording" | fuzzel --dmenu -i -p "Screen Toolkit:   ")
 else
-    SELECTION=$(echo -e "🎨 Color Picker\n✏️ Annotate\n🔤 OCR (Copy Text)\n📷 QR Code Scanner\n🎥 Record Silent\n🔊 Record with System Audio\n🎙️ Record with Mic Audio" | fuzzel --dmenu -i -p "Screen Toolkit:   ")
+    SELECTION=$(echo -e "🎨 Color Picker\n✏️ Annotate\n🔤 OCR (Copy Text)\n📷 QR Code Scanner\n🔍 Google Lens\n🎥 Record Silent\n🔊 Record with System Audio\n🎙️ Record with Mic Audio" | fuzzel --dmenu -i -p "Screen Toolkit:   ")
 fi
 
 case "$SELECTION" in
@@ -25,6 +25,21 @@ case "$SELECTION" in
     "📷 QR Code Scanner")
         grim -g "$(slurp)" - | zbarimg -q --raw - | wl-copy && \
         notify-send "QR Scanner" "Decoded content copied to clipboard!"
+        ;;
+    "🔍 Google Lens")
+        IMG=$(mktemp --suffix=.jpg)
+        if grim -t jpeg -q 85 -g "$(slurp)" "$IMG"; then
+            notify-send "Google Lens" "Uploading selection..."
+            URL=$(curl -s -F "reqtype=fileupload" -F "time=1h" \
+                -F "fileToUpload=@$IMG" \
+                https://litterbox.catbox.moe/resources/internals/api.php)
+            if [[ "$URL" == https://* ]]; then
+                xdg-open "https://lens.google.com/uploadbyurl?url=$URL"
+            else
+                notify-send "Google Lens" "Upload failed: $URL"
+            fi
+        fi
+        rm -f "$IMG"
         ;;
     "🎥 Record Silent")
         mkdir -p "$REC_DIR"
