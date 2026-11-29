@@ -118,9 +118,9 @@ wl-mirror
 wpa_supplicant
 xdg-desktop-portal-gnome
 xdg-desktop-portal-gtk
-xfce4-battery-plugin
 xfce4-notifyd
 xfce4-panel
+xfce4-power-manager
 xfce4-pulseaudio-plugin
 xorg-server
 xorg-xhost
