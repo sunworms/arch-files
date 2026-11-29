@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Make xfce4-power-manager's "Presentation mode" actually inhibit idle on niri.
+
+xfpm's presentation mode is just an xfconf flag that xfpm itself reads; it does
+not tell the compositor anything. niri (and therefore swayidle, via
+ext-idle-notify) only honours Wayland idle-inhibit and the
+org.freedesktop.ScreenSaver D-Bus interface. This watches the xfconf flag and
+holds a ScreenSaver inhibit while it is true.
+"""
+import subprocess
+from gi.repository import Gio, GLib
+
+CHANNEL = "xfce4-power-manager"
+PROP = "/xfce4-power-manager/presentation-mode"
+SS = ("org.freedesktop.ScreenSaver", "/org/freedesktop/ScreenSaver",
+      "org.freedesktop.ScreenSaver")
+
+bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+cookie = None
+
+
+def call(method, params, reply):
+    return bus.call_sync(*SS[:2], SS[2], method, params,
+                         GLib.VariantType(reply), Gio.DBusCallFlags.NONE, -1, None)
+
+
+def wanted():
+    r = subprocess.run(["xfconf-query", "-c", CHANNEL, "-p", PROP],
+                       capture_output=True, text=True)
+    return r.stdout.strip() == "true"
+
+
+def sync():
+    global cookie
+    if wanted() and cookie is None:
+        cookie = call("Inhibit", GLib.Variant("(ss)", ("xfce4-power-manager",
+                      "Presentation mode")), "(u)").unpack()[0]
+    elif not wanted() and cookie is not None:
+        call("UnInhibit", GLib.Variant("(u)", (cookie,)), "()")
+        cookie = None
+
+
+sync()
+with subprocess.Popen(["xfconf-query", "-c", CHANNEL, "-m"],
+                      stdout=subprocess.PIPE, text=True) as p:
+    for line in p.stdout:
+        if PROP in line:
+            sync()
