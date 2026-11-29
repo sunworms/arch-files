@@ -12,7 +12,6 @@ brightnessctl
 btrfs-progs
 chaotic-keyring
 chaotic-mirrorlist
-chromium-widevine
 copyq
 curl
 dnsmasq
@@ -22,6 +21,7 @@ eden-git
 efibootmgr
 fastfetch
 ffmpeg
+firefox
 fish
 fisher
 foot
@@ -42,7 +42,6 @@ gst-plugins-good
 gst-plugins-ugly
 gtklock
 gvfs-mtp
-helium-browser-bin
 hyfetch
 imagemagick
 imv
