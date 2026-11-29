@@ -73,13 +73,13 @@ noto-fonts
 noto-fonts-cjk
 noto-fonts-emoji
 otf-latin-modern
-pavucontrol
 pcsx2-git
 pipewire
 pipewire-alsa
 pipewire-jack
 pipewire-pulse
 poppler
+pwvucontrol
 qbittorrent-git
 qt5-wayland
 qt6-wayland
