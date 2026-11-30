@@ -57,7 +57,7 @@ libayatana-appindicator
 libpulse
 libva-intel-driver
 libxcrypt-compat
-linux
+linux-mainline
 linux-firmware
 localsend
 lsd
