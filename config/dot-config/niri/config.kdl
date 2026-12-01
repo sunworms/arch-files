@@ -64,6 +64,9 @@ binds {
     XF86Launch5 hotkey-overlay-title="Lock the Screen" {
         spawn "gtklock"
     }
+    XF86Favorites hotkey-overlay-title="Emoji Selector" {
+        spawn "rofimoji" "-a" "copy" "--files" "emojis" "math" "currency_symbols"
+    }
 
     Mod+Shift+Slash {
         show-hotkey-overlay

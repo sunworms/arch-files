@@ -90,6 +90,7 @@ rclone
 resvg
 ripdrag
 ripgrep
+rofimoji
 sameboy
 satty
 slurp
