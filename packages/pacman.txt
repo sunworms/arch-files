@@ -69,8 +69,10 @@ mgba-qt
 mpv
 ncdu
 neovim-git
+network-manager-applet
 networkmanager
 niri-git
+nm-connection-editor
 noto-fonts
 noto-fonts-cjk
 noto-fonts-emoji
