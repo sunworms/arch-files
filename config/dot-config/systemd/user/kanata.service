@@ -1,0 +1,9 @@
+[Unit]
+Description=Start Kanata on login
+
+[Service]
+Restart=on-failure
+ExecStart=/usr/bin/kanata --cfg /home/sunny/.config/kanata/config.kbd
+
+[Install]
+WantedBy=default.target

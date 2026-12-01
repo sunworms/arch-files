@@ -1,0 +1,11 @@
+[Unit]
+Description=Persist wayland clipboard
+After=graphical-session.target
+Requires=graphical-session.target
+
+[Service]
+Restart=on-failure
+ExecStart=/usr/bin/wl-clip-persist --clipboard regular
+
+[Install]
+WantedBy=graphical-session.target

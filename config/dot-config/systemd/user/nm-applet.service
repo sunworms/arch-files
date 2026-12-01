@@ -1,0 +1,11 @@
+[Unit]
+Description=Start Network Manager Applet
+After=graphical-session.target
+Requires=graphical-session.target
+
+[Service]
+Restart=on-failure
+ExecStart=/usr/bin/nm-applet
+
+[Install]
+WantedBy=graphical-session.target

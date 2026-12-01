@@ -1,0 +1,11 @@
+[Unit]
+Description=Inhibit idle when in presentation mode
+After=graphical-session.target xfce4-panel.service
+Requires=xfce4-panel.service
+
+[Service]
+Restart=on-failure
+ExecStart=/bin/sh -c /home/sunny/.local/bin/xfpm-presentation-inhibit
+
+[Install]
+WantedBy=graphical-session.target
