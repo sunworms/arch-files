@@ -17,6 +17,7 @@ curl
 dnsmasq
 dolphin-emu-git
 duckstation-gpl
+ebook-tools
 eden-git
 efibootmgr
 fastfetch
@@ -76,6 +77,7 @@ nm-connection-editor
 noto-fonts
 noto-fonts-cjk
 noto-fonts-emoji
+okular
 otf-latin-modern
 pcsx2-git
 pipewire
@@ -134,9 +136,4 @@ xorg-xinit
 xwayland-satellite-git
 yay
 yazi
-zathura
-zathura-cb
-zathura-djvu
-zathura-pdf-mupdf
-zathura-ps
 zbar
