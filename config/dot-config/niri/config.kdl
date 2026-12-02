@@ -464,7 +464,7 @@ recent-windows {
 
 layout {
     background-color "transparent"
-    gaps 0
+    gaps 5
     center-focused-column "never"
     default-column-width {
         proportion 1.000000
@@ -475,10 +475,10 @@ layout {
         proportion 1.000000
     }
     struts {
-        top 15
-        bottom 15
-        left 15
-        right 15
+        top 10
+        bottom 10
+        left 10
+        right 10
     }
     border {
         off
@@ -488,7 +488,7 @@ layout {
         width 2
     }
     shadow {
-        on
+        off
         offset x=0 y=5
         softness 20
         spread 5
@@ -500,13 +500,8 @@ cursor {
     xcursor-size 24
 }
 
-animations
-
-blur {
-    passes 3
-    offset 3
-    noise 0.020000
-    saturation 1.500000
+animations {
+    off
 }
 
 overview {
@@ -522,37 +517,16 @@ layer-rule {
     place-within-backdrop true
 }
 
-layer-rule {
-    match namespace="^noctalia-bar*"
-
-    background-effect {
-        blur true
-        xray true
-    }
-}
-
 window-rule {
     clip-to-geometry true
     draw-border-with-background false
-    geometry-corner-radius 6
+    geometry-corner-radius 0
 }
 
 window-rule {
     match app-id=r#"^org\.wezfurlong\.wezterm$"#
 
     default-column-width
-}
-
-window-rule {
-    match app-id="^org.pwmt.zathura$"
-    match app-id="^foot$"
-    match app-id="^emacs$"
-    match app-id="^Emacs$"
-
-    background-effect {
-        blur true
-        xray true
-    }
 }
 
 window-rule {
@@ -563,21 +537,6 @@ window-rule {
 
 window-rule {
     match app-id="^xdg_filechooser$"
-
-    open-floating true
-    default-column-width {
-        fixed 1000
-    }
-    default-window-height {
-        fixed 750
-    }
-    background-effect {
-        blur true
-        xray true
-    }
-}
-
-window-rule {
     match app-id="^com.github.hluk.copyq$"
     match app-id="^blueman-manager$"
 
