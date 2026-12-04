@@ -5,7 +5,7 @@ Requires=graphical-session.target
 
 [Service]
 Restart=on-failure
-Environment="QT_QPA_PLATFORMTHEME=gtk3"
+Environment="QT_QPA_PLATFORMTHEME=xdgdesktopportal:gtk3"
 ExecStart=/usr/bin/copyq
 
 [Install]
