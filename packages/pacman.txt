@@ -72,7 +72,6 @@ ncdu
 neovim-git
 network-manager-applet
 networkmanager
-niri-git
 nm-connection-editor
 noto-fonts
 noto-fonts-cjk
@@ -102,6 +101,8 @@ sof-firmware
 steam
 stylua
 sudo
+swappy
+sway-scroll
 swayidle
 systemd
 tesseract
@@ -115,8 +116,10 @@ unrar
 unzip
 upower
 uv
+uwsm
 volantes-cursors
 vulkan-intel
+wayfreeze-git
 websocat
 wireplumber
 wl-clip-persist
@@ -124,8 +127,8 @@ wl-clipboard
 wl-mirror
 wl-screenrec
 wpa_supplicant
-xdg-desktop-portal-gnome
 xdg-desktop-portal-gtk
+xdg-desktop-portal-wlr
 xfce4-notifyd
 xfce4-panel
 xfce4-power-manager
@@ -133,7 +136,7 @@ xfce4-pulseaudio-plugin
 xorg-server
 xorg-xhost
 xorg-xinit
-xwayland-satellite-git
+xorg-xwayland
 yay
 yazi
 zbar
