@@ -1,5 +1,4 @@
 cloudflare-warp-minimal-bin
 decman
-elan-lean-bin
 qwarp
 xdg-desktop-portal-termfilechooser
