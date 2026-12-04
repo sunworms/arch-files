@@ -23,7 +23,7 @@ input type:touchpad {
 }
 
 # Import variables
-exec sh -c 'dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SCROLLSOCK XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP && systemctl --user start --no-block scroll-session.service'
+exec dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SCROLLSOCK XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP
 
 # Idle handling
 # Swayidle timeouts are absolute inactivity times:
