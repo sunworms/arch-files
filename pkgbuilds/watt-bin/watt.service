@@ -2,8 +2,7 @@
 Conflicts=power-profiles-daemon.service auto-cpufreq.service tlp.service cpupower-gui.service thermald.service tuned.service
 
 [Service]
-Environment="WATT_CONFIG=/etc/watt.toml"
-ExecStart=/usr/bin/watt
+ExecStart=env watt
 Restart=on-failure
 
 [Install]
