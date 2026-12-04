@@ -34,6 +34,9 @@ exec swayidle -w \
     resume 'scrollmsg "output * power on"' \
     before-sleep 'gtklock -d'
 
+# Inhibit idle when audio
+exec sway-audio-idle-inhibit
+
 # Window appearance
 default_border pixel 2
 gaps inner 5
