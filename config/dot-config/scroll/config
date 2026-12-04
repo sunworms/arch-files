@@ -39,7 +39,7 @@ exec sway-audio-idle-inhibit
 
 # Window appearance
 default_border pixel 2
-gaps inner 5
+gaps inner 3
 gaps outer 5
 
 # Make focus not follow mouse
