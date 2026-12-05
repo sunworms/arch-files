@@ -23,7 +23,6 @@
         <value type="int" value="11"/>
         <value type="int" value="9"/>
         <value type="int" value="8"/>
-        <value type="int" value="10"/>
       </property>
     </property>
   </property>
@@ -60,7 +59,6 @@
     <property name="plugin-9" type="string" value="separator">
       <property name="style" type="uint" value="0"/>
     </property>
-    <property name="plugin-10" type="string" value="actions"/>
     <property name="plugin-20" type="string" value="notification-plugin"/>
     <property name="plugin-21" type="string" value="pulseaudio">
       <property name="enable-keyboard-shortcuts" type="bool" value="true"/>
