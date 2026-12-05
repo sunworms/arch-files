@@ -1,48 +1,184 @@
 #!/usr/bin/env python3
-"""Make xfce4-power-manager's "Presentation mode" actually inhibit idle on niri.
+"""Bridge XFCE Power Manager's Presentation mode to compositor idle handling.
 
-xfpm's presentation mode is just an xfconf flag that xfpm itself reads; it does
-not tell the compositor anything. niri (and therefore swayidle, via
-ext-idle-notify) only honours Wayland idle-inhibit and the
-org.freedesktop.ScreenSaver D-Bus interface. This watches the xfconf flag and
-holds a ScreenSaver inhibit while it is true.
+Niri implements org.freedesktop.ScreenSaver itself, so use that interface
+there. Sway and Scroll normally run swayidle, which understands logind's
+"idle" inhibitors; use logind directly for those compositors instead.
+
+The backend is selected from the session environment. Override detection with
+XFPM_PRESENTATION_INHIBIT_BACKEND=niri or XFPM_PRESENTATION_INHIBIT_BACKEND=logind.
 """
+
+import os
 import subprocess
+import sys
+
 from gi.repository import Gio, GLib
 
 CHANNEL = "xfce4-power-manager"
 PROP = "/xfce4-power-manager/presentation-mode"
-SS = ("org.freedesktop.ScreenSaver", "/org/freedesktop/ScreenSaver",
-      "org.freedesktop.ScreenSaver")
 
-bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+SCREENSAVER = (
+    "org.freedesktop.ScreenSaver",
+    "/org/freedesktop/ScreenSaver",
+    "org.freedesktop.ScreenSaver",
+)
+LOGIND = (
+    "org.freedesktop.login1",
+    "/org/freedesktop/login1",
+    "org.freedesktop.login1.Manager",
+)
+
+
+def detect_backend():
+    """Choose Niri's native D-Bus interface or logind's idle inhibitor."""
+    override = os.environ.get("XFPM_PRESENTATION_INHIBIT_BACKEND", "").lower()
+    if override in {"niri", "logind"}:
+        return override
+    if override:
+        raise RuntimeError(
+            "XFPM_PRESENTATION_INHIBIT_BACKEND must be 'niri' or 'logind'"
+        )
+
+    desktops = ":".join(
+        value for value in (
+            os.environ.get("XDG_CURRENT_DESKTOP", ""),
+            os.environ.get("XDG_SESSION_DESKTOP", ""),
+        ) if value
+    ).lower()
+
+    if os.environ.get("NIRI_SOCKET") or "niri" in desktops:
+        return "niri"
+    if (
+        os.environ.get("SWAYSOCK")
+        or os.environ.get("SCROLLSOCK")
+        or "sway" in desktops
+        or "scroll" in desktops
+    ):
+        return "logind"
+
+    raise RuntimeError(
+        "Cannot identify the compositor from the session environment. "
+        "Set XFPM_PRESENTATION_INHIBIT_BACKEND=niri or =logind."
+    )
+
+
+backend = detect_backend()
+session_bus = (
+    Gio.bus_get_sync(Gio.BusType.SESSION, None) if backend == "niri" else None
+)
+system_bus = (
+    Gio.bus_get_sync(Gio.BusType.SYSTEM, None) if backend == "logind" else None
+)
+
+# Niri's ScreenSaver cookie, or the Unix FD returned by logind.Inhibit.
 cookie = None
+logind_fd = None
 
 
-def call(method, params, reply):
-    return bus.call_sync(*SS[:2], SS[2], method, params,
-                         GLib.VariantType(reply), Gio.DBusCallFlags.NONE, -1, None)
+def call_screensaver(method, params, reply_type):
+    return session_bus.call_sync(
+        *SCREENSAVER[:2],
+        SCREENSAVER[2],
+        method,
+        params,
+        GLib.VariantType(reply_type),
+        Gio.DBusCallFlags.NONE,
+        -1,
+        None,
+    )
+
+
+def acquire_inhibit():
+    global cookie, logind_fd
+
+    if backend == "niri":
+        cookie = call_screensaver(
+            "Inhibit",
+            GLib.Variant("(ss)", ("xfce4-power-manager", "Presentation mode")),
+            "(u)",
+        ).unpack()[0]
+        return
+
+    # logind.Manager.Inhibit returns an FD (type 'h') over D-Bus. Keep that
+    # received FD open for as long as Presentation mode is enabled; closing it
+    # releases the inhibitor. 'idle' is the relevant inhibitor class for
+    # swayidle's logind-inhibitor support.
+    reply, fd_list = system_bus.call_with_unix_fd_list_sync(
+        *LOGIND[:2],
+        LOGIND[2],
+        "Inhibit",
+        GLib.Variant(
+            "(ssss)",
+            ("idle", "xfce4-power-manager", "Presentation mode", "block"),
+        ),
+        GLib.VariantType("(h)"),
+        Gio.DBusCallFlags.NONE,
+        -1,
+        None,
+        None,
+    )
+    handle = reply.unpack()[0]
+    if fd_list is None:
+        raise RuntimeError("logind returned no file-descriptor list")
+    logind_fd = fd_list.get(handle)
+
+
+def release_inhibit():
+    global cookie, logind_fd
+
+    if backend == "niri" and cookie is not None:
+        current_cookie, cookie = cookie, None
+        call_screensaver(
+            "UnInhibit",
+            GLib.Variant("(u)", (current_cookie,)),
+            "()",
+        )
+    elif backend == "logind" and logind_fd is not None:
+        fd, logind_fd = logind_fd, None
+        os.close(fd)
 
 
 def wanted():
-    r = subprocess.run(["xfconf-query", "-c", CHANNEL, "-p", PROP],
-                       capture_output=True, text=True)
-    return r.stdout.strip() == "true"
+    result = subprocess.run(
+        ["xfconf-query", "-c", CHANNEL, "-p", PROP],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return result.stdout.strip().lower() == "true"
 
 
 def sync():
-    global cookie
-    if wanted() and cookie is None:
-        cookie = call("Inhibit", GLib.Variant("(ss)", ("xfce4-power-manager",
-                      "Presentation mode")), "(u)").unpack()[0]
-    elif not wanted() and cookie is not None:
-        call("UnInhibit", GLib.Variant("(u)", (cookie,)), "()")
-        cookie = None
+    enabled = wanted()
+    active = cookie is not None if backend == "niri" else logind_fd is not None
+
+    if enabled and not active:
+        acquire_inhibit()
+        print(f"Presentation mode: idle inhibited via {backend}", file=sys.stderr)
+    elif not enabled and active:
+        release_inhibit()
+        print("Presentation mode: idle inhibition released", file=sys.stderr)
 
 
-sync()
-with subprocess.Popen(["xfconf-query", "-c", CHANNEL, "-m"],
-                      stdout=subprocess.PIPE, text=True) as p:
-    for line in p.stdout:
-        if PROP in line:
-            sync()
+def main():
+    sync()
+    with subprocess.Popen(
+        ["xfconf-query", "-c", CHANNEL, "-m"],
+        stdout=subprocess.PIPE,
+        stderr=None,
+        text=True,
+        bufsize=1,
+    ) as watcher:
+        assert watcher.stdout is not None
+        for line in watcher.stdout:
+            if PROP in line:
+                sync()
+
+
+try:
+    main()
+finally:
+    # Also release cleanly when the watcher exits normally or raises. If the
+    # process is terminated abruptly, D-Bus disconnect/FD closure releases it.
+    release_inhibit()
