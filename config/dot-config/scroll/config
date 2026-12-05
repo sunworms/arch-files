@@ -39,7 +39,7 @@ exec sway-audio-idle-inhibit
 
 # Xwayland scale manually to prevent grainy artifacts
 xwayland_output_scale false
-exec xrdb -merge ~/.Xresources
+exec xrdb -merge /home/sunny/.Xresources
 
 # Window appearance
 default_border pixel 2
