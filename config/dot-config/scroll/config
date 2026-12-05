@@ -37,6 +37,9 @@ exec swayidle -w \
 # Inhibit idle when audio
 exec sway-audio-idle-inhibit
 
+# Scale of eDP-1: 1.75
+output eDP-1 scale 1.8
+
 # Xwayland scale manually to prevent grainy artifacts
 xwayland_output_scale false
 exec xrdb -merge /home/sunny/.Xresources
@@ -61,10 +64,10 @@ animations {
 }
 
 # Application rules
-for_window [title="^Picture-in-Picture$"] floating enable, sticky enable, move position 850 px 225 px
-for_window [title="^Picture in picture$"] floating enable, sticky enable, move position 850 px 225 px
+for_window [title="^Picture-in-Picture$"] floating enable, sticky enable, move position 1000 px 225 px
+for_window [title="^Picture in picture$"] floating enable, sticky enable, move position 1000 px 225 px
 
-for_window [app_id="^helium$" title="^Spotify$"] floating enable, sticky enable, move position 850 px 225 px
+for_window [app_id="^helium$" title="^Spotify$"] floating enable, sticky enable, move position 1000 px 225 px
 
 for_window [app_id="^org.gnome.Nautilus$" title=".*Files?"] floating enable, resize set 800 px 700 px
 for_window [app_id="^xdg_filechooser$"] floating enable
