@@ -27,7 +27,7 @@ exec dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SCROLL
 
 # Idle handling
 # Swayidle timeouts are absolute inactivity times:
-# lock at 300s, power off at 500s.
+# lock at 300s, power off at 200s.
 exec swayidle -w \
     timeout 300 'gtklock -d' \
     timeout 200 'scrollmsg "output * power off"' \
