@@ -48,8 +48,8 @@ exec xwayland-satellite :11
 default_border none
 default_floating_border none
 default_decoration dim true
-gaps inner 3
-gaps outer 5
+gaps inner 0
+gaps outer 10
 
 # Make focus not follow mouse
 focus_follows_mouse no
