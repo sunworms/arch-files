@@ -138,6 +138,7 @@ xorg-server
 xorg-xhost
 xorg-xinit
 xorg-xwayland
+xwayland-satellite-git
 yay
 yazi
 zbar

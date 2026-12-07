@@ -9,7 +9,6 @@ SHARE = f"{HOME}/.local/share"
 
 decman.directories[f"{CONFIG}"] = Directory(source_directory="../config/dot-config", owner=USER)
 decman.directories[f"{SHARE}"] = Directory(source_directory="../config/dot-share", owner=USER)
-decman.files[f"{HOME}/.Xresources"] = File(source_file="../config/Xresources", owner=USER)
 
 SYSTEM_SRC = Path("../config/system")
 

@@ -23,7 +23,7 @@ input type:touchpad {
 }
 
 # Import variables
-exec sh -c 'dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SCROLLSOCK XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP; for i in $(seq 1 20); do xrdb -merge /home/sunny/.Xresources && break; sleep 0.5; done'
+exec dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SCROLLSOCK XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP
 
 # Idle handling
 # Swayidle timeouts are absolute inactivity times:
@@ -40,8 +40,9 @@ exec sway-audio-idle-inhibit
 # Scale of eDP-1: 1.75
 output eDP-1 scale 1.8
 
-# Xwayland scale manually to prevent grainy artifacts
-xwayland_output_scale false
+# use xwayland-satellite instead
+xwayland false
+exec xwayland-satellite :11
 
 # Window appearance
 default_border none
