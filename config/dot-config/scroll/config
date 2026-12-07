@@ -73,6 +73,8 @@ for_window [app_id="^xdg_filechooser$"] floating enable
 for_window [app_id="^com.github.hluk.copyq$"] floating enable, resize set 800 px 700 px
 for_window [app_id="^blueman-manager$"] floating enable, resize set 800 px 700 px
 
+default_floating_border none
+
 # Applications
 bindsym $mod+t exec foot
 bindsym $mod+a exec fuzzel
