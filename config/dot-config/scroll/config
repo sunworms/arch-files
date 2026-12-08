@@ -77,6 +77,12 @@ for_window [app_id="^xdg_filechooser$"] floating enable
 for_window [app_id="^com.github.hluk.copyq$"] floating enable, resize set 800 px 700 px
 for_window [app_id="^blueman-manager$"] floating enable, resize set 800 px 700 px
 
+# Banish "is sharing a screen" to the outer realm
+no_focus [title=".+?is sharing your screen.$"]
+no_focus [title=".+?is sharing a window.$"]
+for_window [title=".+?is sharing your screen.$"] move position 10000 px 10000 px
+for_window [title=".+?is sharing a window.$"] move position 10000 px 10000 px
+
 # Applications
 bindsym $mod+t exec foot
 bindsym $mod+a exec fuzzel
