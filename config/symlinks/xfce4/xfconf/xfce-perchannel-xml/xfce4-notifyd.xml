@@ -6,6 +6,7 @@
     <property name="known_applications" type="array">
       <value type="string" value="blueman"/>
       <value type="string" value="firefox"/>
+      <value type="string" value="helium"/>
       <value type="string" value="niri"/>
       <value type="string" value="notify-send"/>
       <value type="string" value="org.freedesktop.network-manager-applet"/>
