@@ -59,8 +59,8 @@ libayatana-appindicator
 libpulse
 libva-intel-driver
 libxcrypt-compat
-linux-mainline
 linux-firmware
+linux-xanmod-edge-x64v3
 localsend
 lsd
 man-db
