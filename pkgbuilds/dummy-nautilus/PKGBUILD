@@ -4,3 +4,4 @@ pkgrel=1
 pkgdesc="Dummy package to satisfy nautilus dependency for xdg-desktop-portal-gnome"
 arch=('any')
 provides=('nautilus')
+package() { :; }

@@ -12,11 +12,9 @@ for pkg_file in pkg_dir.glob("*.txt"):
     else:
         decman.pacman.packages |= set(pkgs)
 
-decman.aur.ignored_packages |= {"dummy-nautilus"}
-
 pkgbuild_root = Path("../pkgbuilds").resolve()
 
 decman.aur.custom_packages |= {
     CustomPackage(pkg, pkgbuild_directory=pkgbuild_root / pkg)
-    for pkg in ("watt-bin",)
+    for pkg in ("watt-bin", "dummy-nautilus")
 }
