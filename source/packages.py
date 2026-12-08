@@ -16,5 +16,5 @@ pkgbuild_root = Path("../pkgbuilds").resolve()
 
 decman.aur.custom_packages |= {
     CustomPackage(pkg, pkgbuild_directory=pkgbuild_root / pkg)
-    for pkg in ("watt-bin", "dummy-nautilus")
+    for pkg in ("watt-bin",)
 }
