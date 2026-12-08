@@ -2,5 +2,4 @@ cloudflare-warp-minimal-bin
 decman
 qwarp
 niri-float-sticky
-niri-screenshare
 xdg-desktop-portal-termfilechooser
