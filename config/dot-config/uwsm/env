@@ -1,3 +1,7 @@
+export XDG_CURRENT_DESKTOP=scroll
+export XDG_SESSION_TYPE=wayland
+export XDG_SESSION_DESKTOP=scroll
+
 export ELECTRON_OZONE_PLATFORM_HINT=wayland
 export GTK_USE_PORTAL=1
 
