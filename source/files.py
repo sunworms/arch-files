@@ -11,6 +11,8 @@ decman.directories[f"{CONFIG}"] = Directory(source_directory="../config/dot-conf
 
 decman.directories[f"{SHARE}"] = Directory(source_directory="../config/dot-share", owner=USER)
 
+decman.files[f"{HOME}/.Xresources"] = File(source_file="../config/Xresources", owner=USER)
+
 SYSTEM_SRC = Path("../config/system")
 
 for path in SYSTEM_SRC.rglob("*"):

@@ -37,12 +37,13 @@ exec swayidle -w \
 # Inhibit idle when audio
 exec sway-audio-idle-inhibit
 
-# Scale of eDP-1: 1.75
+# Scale of eDP-1: 1.8
 output eDP-1 scale 1.8
 
-# use xwayland-satellite instead
-xwayland false
-exec xwayland-satellite :11
+# Scale Xwayland manually
+xwayland force
+xwayland_output_scale false
+exec sh -c 'until xrdb -merge ~/.Xresources; do sleep 1; done'
 
 # Window appearance
 default_border none
