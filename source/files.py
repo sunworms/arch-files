@@ -19,7 +19,6 @@ for path in SYSTEM_SRC.rglob("*"):
         decman.files[str(dest)] = File(source_file=str(path))
 
 decman.files["/boot/loader/entries/linux-mainline.conf"] = File(source_file="../config/linux-mainline.conf")
-decman.files["/usr/share/wayland-sessions/scroll-uwsm.desktop"] = File(source_file="../config/scroll-uwsm.desktop")
 
 decman.directories[f"{HOME}/.local/bin"] = Directory(
     source_directory="../scripts/bin",
