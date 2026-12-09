@@ -4,4 +4,3 @@ chromium-widevine-helper
 decman
 qwarp
 niri-float-sticky
-xdg-desktop-portal-termfilechooser
