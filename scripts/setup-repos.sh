@@ -29,32 +29,9 @@ Include = /etc/pacman.d/chaotic-mirrorlist
 EOF
 }
 
-setup_archlinuxcn() {
-    if grep -q '^\[archlinuxcn\]' /etc/pacman.conf; then
-        info "archlinuxcn already in pacman.conf, skipping"
-        return 0
-    fi
-
-    info "Setting up archlinuxcn"
-
-    cat >> /etc/pacman.conf <<'EOF'
-
-[archlinuxcn]
-SigLevel = Optional TrustAll
-Server = https://repo.archlinuxcn.org/$arch
-EOF
-
-    pacman -Sy --noconfirm archlinuxcn-keyring
-
-    # Restore default signature checking now that the keys are installed.
-    sed -i '/^\[archlinuxcn\]/,/^Server/{/^SigLevel = Optional TrustAll$/d}' /etc/pacman.conf
-    pacman-key --populate archlinuxcn
-}
-
 setup_chaotic_aur
-setup_archlinuxcn
 
 info "Syncing and upgrading"
 pacman -Syyu --noconfirm
 
-info "Done. Check with: pacman -Sl chaotic-aur | head; pacman -Sl archlinuxcn | head"
+info "Done. Check with: pacman -Sl chaotic-aur | head"

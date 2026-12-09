@@ -73,7 +73,7 @@ for_window [title="^Picture in picture$"] floating enable, sticky enable, move p
 for_window [app_id="(^helium$|^chromium$)" title="^Spotify$"] floating enable, sticky enable, move position 1000 px 225 px
 
 for_window [app_id="^org.gnome.Nautilus$" title=".*Files?"] floating enable, resize set 800 px 700 px
-for_window [app_id="^xdg_filechooser$"] floating enable
+for_window [app_id="^xdg-desktop-portal-gtk$"] floating enable, resize set 1000 px 850 px
 for_window [app_id="^com.github.hluk.copyq$"] floating enable, resize set 800 px 700 px
 for_window [app_id="^blueman-manager$"] floating enable, resize set 800 px 700 px
 
