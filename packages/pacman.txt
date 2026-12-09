@@ -1,4 +1,5 @@
 7zip
+archlinuxcn-keyring
 android-tools
 awww
 azahar-git
@@ -12,7 +13,6 @@ brightnessctl
 btrfs-progs
 chaotic-keyring
 chaotic-mirrorlist
-chromium
 copyq
 curl
 dnsmasq
@@ -113,6 +113,7 @@ tree-sitter-cli
 ttf-d2coding-nerd
 typst
 typstyle
+ungoogled-chromium
 unrar
 unzip
 upower
