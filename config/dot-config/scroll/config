@@ -10,7 +10,7 @@ set $up k
 set $right l
 
 # Cursor Theme
-seat * xcursor_theme volantes_cursors 24
+seat * xcursor_theme Dracula-cursors 24
 
 # Input
 input type:keyboard {

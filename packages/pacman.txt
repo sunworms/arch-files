@@ -18,6 +18,8 @@ copyq
 curl
 dnsmasq
 dolphin-emu-git
+dracula-cursors-git
+dracula-icons-git
 duckstation-gpl
 ebook-tools
 eden-git

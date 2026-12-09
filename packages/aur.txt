@@ -2,5 +2,6 @@ cloudflare-warp-minimal-bin
 chromium-bypass-paywalls-clean
 chromium-widevine-helper
 decman
+dracula-gtk-theme-full
 qwarp
 niri-float-sticky
