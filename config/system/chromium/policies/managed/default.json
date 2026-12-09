@@ -1,10 +1,7 @@
 {
-  "DefaultSearchProviderEnabled": true,
-  "DefaultSearchProviderKeyword": "ddg",
-  "DefaultSearchProviderName": "DuckDuckGo (No AI)",
-  "DefaultSearchProviderSearchURL": "https://noai.duckduckgo.com/?q={searchTerms}",
-  "DefaultSearchProviderSuggestURL": "https://duckduckgo.com/ac/?q={searchTerms}&type=list",
   "ExtensionInstallForcelist": [
+    "ddkjiahejlhfcafbddmgiahcphecmpfh",
+    "lodcanccmfbpjjpnngindkkmiehimile",
     "eimadpbcbfnmbkopoojfekhnkhdbieeh",
     "mnjggcdmjocbbbhaepdhchncahnbgone",
     "gebbhagfogifgggkldgodflihgfeippi",
@@ -13,10 +10,13 @@
     "mcambpfmpjnncfoodejdmehedbkjepmi"
   ],
   "ExtensionSettings": {
-    "eimadpbcbfnmbkopoojfekhnkhdbieeh": {
+    "ddkjiahejlhfcafbddmgiahcphecmpfh": {
       "toolbar_pin": "force_pinned"
     },
-    "mnjggcdmjocbbbhaepdhchncahnbgone": {
+    "lodcanccmfbpjjpnngindkkmiehimile": {
+      "toolbar_pin": "force_pinned"
+    },
+    "eimadpbcbfnmbkopoojfekhnkhdbieeh": {
       "toolbar_pin": "force_pinned"
     }
   },
