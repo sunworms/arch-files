@@ -1,4 +1,5 @@
 cloudflare-warp-minimal-bin
+chromium-bypass-paywalls-clean
 chromium-widevine-helper
 decman
 qwarp
