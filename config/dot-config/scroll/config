@@ -103,7 +103,7 @@ mode passthrough {
 }
 
 # Power
-bindsym $mod+Shift+p exec scrollmsg "output * power off"
+bindsym --locked $mod+Shift+p exec scrollmsg "output * power off"
 
 # Exit compositor
 bindsym Ctrl+Alt+Delete exec scrollnag -t warning \
