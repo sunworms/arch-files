@@ -63,7 +63,7 @@
     <property name="plugin-20" type="string" value="notification-plugin"/>
     <property name="plugin-21" type="string" value="pulseaudio">
       <property name="enable-keyboard-shortcuts" type="bool" value="true"/>
-      <property name="known-players" type="string" value="chromium;Chromium;firefox;Helium"/>
+      <property name="known-players" type="string" value="Chromium;chromium;firefox;helium;Helium"/>
       <property name="mixer-command" type="string" value="pwvucontrol"/>
     </property>
     <property name="plugin-11" type="string" value="power-manager-plugin"/>
