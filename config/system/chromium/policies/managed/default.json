@@ -1,7 +1,10 @@
 {
+  "DefaultSearchProviderEnabled": true,
+  "DefaultSearchProviderKeyword": "ddg",
+  "DefaultSearchProviderName": "DuckDuckGo (No AI)",
+  "DefaultSearchProviderSearchURL": "https://noai.duckduckgo.com/?q={searchTerms}",
+  "DefaultSearchProviderSuggestURL": "https://duckduckgo.com/ac/?q={searchTerms}&type=list",
   "ExtensionInstallForcelist": [
-    "klmoijkddehdpobmgicjlcidiijfngig",
-    "felphkbfjadmcejnibcmcncimlappdde",
     "ddkjiahejlhfcafbddmgiahcphecmpfh",
     "lodcanccmfbpjjpnngindkkmiehimile",
     "eimadpbcbfnmbkopoojfekhnkhdbieeh",
