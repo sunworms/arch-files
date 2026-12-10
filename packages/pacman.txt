@@ -27,6 +27,7 @@ fastfetch
 ffmpeg
 fish
 fisher
+flatpak
 foot
 fuzzel
 fzf

@@ -4,6 +4,7 @@ decman.execution_order = [
     "files",
     "pacman",
     "aur",
+    "flatpak",
     "systemd",
 ]
 

@@ -18,3 +18,5 @@ decman.aur.custom_packages |= {
     CustomPackage(pkg, pkgbuild_directory=pkgbuild_root / pkg)
     for pkg in ("watt-bin",)
 }
+
+decman.flatpak.packages |= {"org.vinegarhq.Sober"}
