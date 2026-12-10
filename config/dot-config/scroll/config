@@ -94,7 +94,7 @@ bindsym XF86Launch5 exec gtklock
 bindsym XF86Favorites exec rofimoji -a copy --files emojis math currency_symbols
 
 # Overview
-bindsym $mod+space scale_workspace overview
+bindsym $mod+space jump all
 
 # Pass all shortcuts through to the focused app (niri: toggle-keyboard-shortcuts-inhibit)
 bindsym --inhibited $mod+Shift+Escape mode passthrough
