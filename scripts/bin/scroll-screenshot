@@ -6,6 +6,18 @@ mkdir -p "$save_dir"
 
 filename="$save_dir/Screenshot from $(date '+%Y-%m-%d %H-%M-%S').png"
 
+copy_and_notify() {
+    wl-copy --type image/png < "$filename"
+
+    notify-send \
+        --app-name=scroll \
+        --icon="$filename" \
+        --urgency=normal \
+        --transient \
+        "Screenshot captured" \
+        "You can paste the image from the clipboard." || true
+}
+
 case "${1:-region}" in
     region)
         freeze_pid=
@@ -37,7 +49,7 @@ case "${1:-region}" in
         swappy -f "$tmpfile" -o "$filename"
 
         if [[ -f "$filename" ]]; then
-            wl-copy --type image/png < "$filename"
+            copy_and_notify
         fi
         ;;
 
@@ -46,7 +58,7 @@ case "${1:-region}" in
             jq -er '.[] | select(.focused) | .name')
 
         grim -o "$output" "$filename"
-        wl-copy --type image/png < "$filename"
+        copy_and_notify
         ;;
 
     window)
@@ -54,12 +66,12 @@ case "${1:-region}" in
             jq -r '.. | select(.focused?) | .rect |
                 "\(.x),\(.y) \(.width)x\(.height)"' |
             grim -g - "$filename"
-        wl-copy --type image/png < "$filename"
+        copy_and_notify
         ;;
 
     fullscreen)
         grim "$filename"
-        wl-copy --type image/png < "$filename"
+        copy_and_notify
         ;;
 
     *)
