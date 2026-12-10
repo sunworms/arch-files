@@ -3,5 +3,6 @@ chromium-bypass-paywalls-clean
 chromium-widevine-helper
 decman
 dracula-gtk-theme-full
+proton-ge-custom-bin
 qwarp
 niri-float-sticky
