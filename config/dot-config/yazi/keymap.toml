@@ -101,7 +101,7 @@ run = "plugin chmod"
 [[mgr.prepend_keymap]]
 desc = "Drag Files"
 on = ["<C-d>"]
-run = "plugin drag"
+run = ["shell -- dragon-drop --and-exit %s"]
 
 [[mgr.prepend_keymap]]
 desc = "Mount manager"
