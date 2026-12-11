@@ -1,0 +1,290 @@
+# Variables
+set $mod Mod4
+set $term foot
+set $menu fuzzel
+
+# Vim-style navigation
+set $left h
+set $down j
+set $up k
+set $right l
+
+# Cursor Theme
+seat * xcursor_theme Dracula-cursors 24
+
+# Input
+input type:keyboard {
+    xkb_numlock enabled
+}
+
+input type:touchpad {
+    tap enabled
+    natural_scroll enabled
+}
+
+# Import variables
+exec dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SCROLLSOCK XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP
+
+# Idle handling
+# Swayidle timeouts are absolute inactivity times:
+# lock at 300s, power off at 200s.
+exec swayidle -w \
+    timeout 300 'gtklock -d' \
+    timeout 200 'scrollmsg "output * power off"' \
+    resume 'scrollmsg "output * power on"' \
+    before-sleep 'gtklock -d'
+
+# Inhibit idle when audio
+exec sway-audio-idle-inhibit
+
+# Scale of eDP-1: 1.8
+output eDP-1 scale 1.8
+
+# Scale Xwayland manually
+xwayland force
+xwayland_output_scale false
+exec sh -c 'until xrdb -merge ~/.Xresources; do sleep 1; done'
+
+# Window appearance
+default_border none
+default_floating_border none
+default_decoration dim true
+gaps inner 0
+gaps outer 10
+
+# Make focus not follow mouse
+focus_follows_mouse no
+
+# Scrolling layout
+layout_default_width 1.0
+layout_default_height 1.0
+layout_widths [0.5 0.75 1.0]
+layout_heights [0.5 0.75 1.0]
+
+# Keep animations disabled
+animations {
+    enabled no
+}
+
+# Application rules
+for_window [title="^Picture-in-Picture$"] floating enable, sticky enable, move position 1000 px 225 px
+for_window [title="^Picture in picture$"] floating enable, sticky enable, move position 1125 px 225 px
+
+for_window [app_id="(^helium$|^chromium$)" title="^Spotify$"] floating enable, sticky enable, move position 1125 px 225 px
+
+for_window [app_id="^org.gnome.Nautilus$" title=".*Files?"] floating enable, resize set 800 px 700 px
+for_window [app_id="^xdg_filechooser$"] floating enable
+for_window [app_id="^com.github.hluk.copyq$"] floating enable, resize set 800 px 700 px
+for_window [app_id="^blueman-manager$"] floating enable, resize set 800 px 700 px
+
+# Banish "is sharing a screen" to the outer realm
+no_focus [title=".+?is sharing your screen.$"]
+no_focus [title=".+?is sharing a window.$"]
+for_window [title=".+?is sharing your screen.$"] move position 10000 px 10000 px
+for_window [title=".+?is sharing a window.$"] move position 10000 px 10000 px
+
+# Keybinds
+# Applications
+bindsym $mod+t exec foot
+bindsym $mod+a exec fuzzel
+bindsym $mod+v exec copyq toggle
+bindsym $mod+Escape exec ~/.local/bin/fuzzel-logout-menu
+
+bindsym XF86Launch5 exec gtklock
+bindsym XF86Favorites exec rofimoji -a copy --files emojis math currency_symbols
+
+# Overview
+bindsym $mod+space jump all
+
+# Pass all shortcuts through to the focused app (niri: toggle-keyboard-shortcuts-inhibit)
+bindsym --inhibited $mod+Shift+Escape mode passthrough
+mode passthrough {
+    bindsym --inhibited $mod+Shift+Escape mode default
+}
+
+# Power
+bindsym --locked $mod+Shift+p exec scrollmsg "output * power off"
+
+# Exit compositor
+bindsym Ctrl+Alt+Delete exec scrollnag -t warning \
+    -m 'Exit Scroll and end your Wayland session?' \
+    -B 'Yes, exit Scroll' 'scrollmsg exit' \
+    -w 500 -e center -y overlay
+
+# Volume (work when locked)
+bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+
+bindsym --locked XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym --locked XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym --locked XF86AudioMicMute exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+
+# Media (work when locked)
+bindsym --locked XF86AudioPlay exec playerctl play-pause
+bindsym --locked XF86AudioNext exec playerctl next
+bindsym --locked XF86AudioPrev exec playerctl previous
+
+# Brightness (work when locked)
+bindsym --locked XF86MonBrightnessUp exec brightnessctl set +5%
+bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
+
+# Screenshots
+bindsym Print exec ~/.local/bin/scroll-screenshot region
+bindsym $mod+Shift+s exec ~/.local/bin/scroll-screenshot region
+
+bindsym Ctrl+Print exec ~/.local/bin/scroll-screenshot screen
+bindsym Ctrl+$mod+Shift+s exec ~/.local/bin/scroll-screenshot screen
+
+bindsym Mod1+Print exec ~/.local/bin/scroll-screenshot window
+bindsym Mod1+$mod+Shift+s exec ~/.local/bin/scroll-screenshot window
+
+bindsym $mod+Print exec sh -c 'wl-paste --type image | satty --fullscreen --filename -'
+bindsym Ctrl+Alt+Super+Shift+s exec sh -c 'wl-paste --type image | satty --fullscreen --filename -'
+
+# Close window
+bindsym $mod+q kill
+
+# Focus windows / columns
+bindsym $mod+$left focus left
+bindsym $mod+$right focus right
+bindsym $mod+$up focus up
+bindsym $mod+$down focus down
+
+bindsym $mod+Left focus left
+bindsym $mod+Right focus right
+bindsym $mod+Up focus up
+bindsym $mod+Down focus down
+
+bindsym $mod+Home focus beginning
+bindsym $mod+End focus end
+
+# Move columns / windows
+bindsym $mod+Ctrl+$left move left
+bindsym $mod+Ctrl+$right move right
+bindsym $mod+Ctrl+$up move up
+bindsym $mod+Ctrl+$down move down
+
+bindsym $mod+Ctrl+Left move left
+bindsym $mod+Ctrl+Right move right
+bindsym $mod+Ctrl+Up move up
+bindsym $mod+Ctrl+Down move down
+
+bindsym $mod+Ctrl+Home move beginning
+bindsym $mod+Ctrl+End move end
+
+# Consume / expel
+# "nomode" moves only the active window, leaving its column intact.
+bindsym $mod+bracketleft move left nomode
+bindsym $mod+bracketright move right nomode
+
+# Layout mode
+bindsym $mod+Shift+comma set_mode v
+bindsym $mod+Shift+period set_mode h
+
+# Tabbed/transposed layout toggle
+bindsym $mod+w layout_transpose
+
+# Workspaces
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+
+bindsym $mod+Ctrl+1 move container to workspace number 1; workspace number 1
+bindsym $mod+Ctrl+2 move container to workspace number 2; workspace number 2
+bindsym $mod+Ctrl+3 move container to workspace number 3; workspace number 3
+bindsym $mod+Ctrl+4 move container to workspace number 4; workspace number 4
+bindsym $mod+Ctrl+5 move container to workspace number 5; workspace number 5
+bindsym $mod+Ctrl+6 move container to workspace number 6; workspace number 6
+bindsym $mod+Ctrl+7 move container to workspace number 7; workspace number 7
+bindsym $mod+Ctrl+8 move container to workspace number 8; workspace number 8
+bindsym $mod+Ctrl+9 move container to workspace number 9; workspace number 9
+bindsym $mod+Ctrl+0 move container to workspace number 10; workspace number 10
+
+bindsym $mod+i workspace prev
+bindsym $mod+u workspace next
+bindsym $mod+Page_Up workspace prev
+bindsym $mod+Page_Down workspace next
+
+bindsym $mod+Ctrl+i move container to workspace prev; workspace prev
+bindsym $mod+Ctrl+u move container to workspace next; workspace next
+bindsym $mod+Ctrl+Page_Up move container to workspace prev; workspace prev
+bindsym $mod+Ctrl+Page_Down move container to workspace next; workspace next
+
+# Monitor focus
+bindsym $mod+Shift+$left focus output left
+bindsym $mod+Shift+$right focus output right
+bindsym $mod+Shift+$up focus output up
+bindsym $mod+Shift+$down focus output down
+
+bindsym $mod+Shift+Left focus output left
+bindsym $mod+Shift+Right focus output right
+bindsym $mod+Shift+Up focus output up
+bindsym $mod+Shift+Down focus output down
+
+# Move column to monitor
+bindsym $mod+Shift+Ctrl+$left move container to output left
+bindsym $mod+Shift+Ctrl+$right move container to output right
+bindsym $mod+Shift+Ctrl+$up move container to output up
+bindsym $mod+Shift+Ctrl+$down move container to output down
+
+bindsym $mod+Shift+Ctrl+Left move container to output left
+bindsym $mod+Shift+Ctrl+Right move container to output right
+bindsym $mod+Shift+Ctrl+Up move container to output up
+bindsym $mod+Shift+Ctrl+Down move container to output down
+
+# Window sizing
+bindsym $mod+r cycle_size h prev
+bindsym $mod+Shift+r cycle_size v prev
+bindsym $mod+Ctrl+r set_size v 1.0
+
+bindsym $mod+minus resize shrink width 5 ppt
+bindsym $mod+equal resize grow width 5 ppt
+bindsym $mod+Shift+minus resize shrink height 5 ppt
+bindsym $mod+Shift+equal resize grow height 5 ppt
+
+# Maximize / fullscreen
+bindsym $mod+f toggle_size this 1.0 1.0
+bindsym $mod+m fullscreen layout
+bindsym $mod+Shift+f fullscreen
+
+# Floating
+bindsym $mod+Alt+v floating toggle
+bindsym $mod+Shift+v focus mode_toggle
+
+# Center
+bindsym $mod+c align center
+
+# Alt+Tab
+bindsym Mod1+Tab focus_ring next
+bindsym Mod1+Shift+Tab focus_ring prev
+bindsym $mod+Tab focus_ring next
+bindsym $mod+Shift+Tab focus_ring prev
+
+# Mouse wheel
+bindsym $mod+button5 workspace next
+bindsym $mod+button4 workspace prev
+bindsym $mod+button6 focus left
+bindsym $mod+button7 focus right
+
+bindsym $mod+Shift+button5 focus right
+bindsym $mod+Shift+button4 focus left
+
+bindsym $mod+Ctrl+button5 move container to workspace next; workspace next
+bindsym $mod+Ctrl+button4 move container to workspace prev; workspace prev
+bindsym $mod+Ctrl+button6 move left
+bindsym $mod+Ctrl+button7 move right
+
+bindsym $mod+Ctrl+Shift+button5 move right
+bindsym $mod+Ctrl+Shift+button4 move left
+
+# Scratchpad
+bindsym $mod+Shift+z move scratchpad
+bindsym $mod+z scratchpad show
+
+# Reload (niri reloads automatically)
+bindsym $mod+Shift+c reload
