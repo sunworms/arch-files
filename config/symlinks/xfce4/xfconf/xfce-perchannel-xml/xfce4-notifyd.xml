@@ -13,6 +13,7 @@
       <value type="string" value="notify-send"/>
       <value type="string" value="org.freedesktop.network-manager-applet"/>
       <value type="string" value="scroll"/>
+      <value type="string" value="touchpad-touch"/>
       <value type="string" value="Xfce volume control"/>
       <value type="string" value="xfce4-power-manager"/>
     </property>

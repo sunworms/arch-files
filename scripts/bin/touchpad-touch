@@ -1,0 +1,897 @@
+#!/usr/bin/env python3
+"""touchpad-touch: use the laptop touchpad as an absolute-position touchscreen.
+
+Made for touch-only DS/3DS games (Professor Layton etc.) on niri/Wayland.
+While active, the touchpad is grabbed (it stops moving the normal pointer)
+and the whole pad is mapped 1:1 onto a rectangle of the screen -- the
+emulator's bottom screen. The pad's corners are the screen's corners.
+
+Three modes (set with `touchpad-touch mode`):
+
+  direct   (default) like a real touchscreen: finger down = touch right there,
+           moving = drag, lifting = release. The real cursor sits at your
+           finger, so you can see where you touched.
+           Two-finger tap toggles aim mode (silently). In aim mode, one
+           finger moves the cursor and taps/clicks; moving two fingers
+           together moves the cursor without clicking. Two-finger tap again
+           returns to direct mode.
+  pointer  like a pen tablet. Resting a finger on the pad moves the
+           real cursor to the matching spot, so you can SEE where you'll hit.
+           Tap, or press the pad down, to touch. Tap and immediately hold to
+           drag (drawing, sliding things); pressing down while moving works too.
+  touch    a virtual touchscreen: a finger on the pad is a touch right there.
+           No cursor feedback.
+
+  touchpad-touch calibrate      drag a box over the emulator's bottom screen
+  touchpad-touch toggle         start / stop (bind this to a key)
+  touchpad-touch mode [M]       show / set the mode (direct, pointer or touch)
+  touchpad-touch run            run in the foreground (for debugging)
+  touchpad-touch debug          print raw touchpad events (fingers, palm flags)
+
+Needs: python-evdev, slurp, niri, notify-send (optional),
+and membership of the `input` and `uinput` groups.
+"""
+
+import argparse
+import json
+import os
+import select
+import signal
+import subprocess
+import sys
+import time
+from collections import defaultdict
+from dataclasses import dataclass
+from pathlib import Path
+
+NAME = "touchpad-touchscreen"
+NAME_PTR = "touchpad-tablet"
+AXIS_MAX = 65535
+STATE_DIR = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local/state"))
+CONFIG = STATE_DIR / "touchpad-touch.json"
+PIDFILE = Path(os.environ.get("XDG_RUNTIME_DIR", "/tmp")) / "touchpad-touch.pid"
+
+MT_TOOL_PALM = 2
+
+
+# --------------------------------------------------------------------------
+# helpers
+# --------------------------------------------------------------------------
+
+def notify(msg):
+    print(msg, file=sys.stderr)
+    try:
+        subprocess.run(["notify-send", "-a", "touchpad-touch", "touchpad-touch", msg],
+                       check=False, timeout=3)
+    except Exception:
+        pass
+
+
+def load_config():
+    try:
+        return json.loads(CONFIG.read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def running_pid():
+    try:
+        pid = int(PIDFILE.read_text())
+        cmd = Path(f"/proc/{pid}/cmdline").read_bytes()
+    except (OSError, ValueError):
+        return None
+    return pid if b"touchpad-touch" in cmd else None
+
+
+# --------------------------------------------------------------------------
+# core logic (no evdev needed, so it can be tested)
+# --------------------------------------------------------------------------
+
+@dataclass
+class Pad:
+    minx: int
+    maxx: int
+    miny: int
+    maxy: int
+    resx: int = 0   # units per mm, 0 if unknown
+    resy: int = 0
+
+
+@dataclass
+class Slot:
+    id: int = -1
+    x: int = 0
+    y: int = 0
+    palm: bool = False
+
+
+def crop_region(pad, aspect, stretch):
+    """Part of the touchpad (normalised 0..1) that gets used, so that its
+    physical shape matches the target rectangle and taps aren't distorted."""
+    if stretch:
+        return 0.0, 1.0, 0.0, 1.0
+    w = pad.maxx - pad.minx
+    h = pad.maxy - pad.miny
+    pw = w / pad.resx if pad.resx else w
+    ph = h / pad.resy if pad.resy else h
+    pad_aspect = pw / ph
+    if pad_aspect > aspect:            # pad is wider than target: trim sides
+        m = (1 - aspect / pad_aspect) / 2
+        return m, 1 - m, 0.0, 1.0
+    m = (1 - pad_aspect / aspect) / 2  # pad is taller than target: trim top/bottom
+    return 0.0, 1.0, m, 1 - m
+
+
+def clamp01(v):
+    return 0.0 if v < 0 else 1.0 if v > 1 else v
+
+
+class Mapper:
+    """Turns touchpad frames into single-finger touch events on a sink
+    (an object with down(x, y), move(x, y), up())."""
+
+    IDLE, TOUCH, WAIT = range(3)
+
+    def __init__(self, sink, pad, rect, aspect, stretch=False):
+        self.sink = sink
+        self.pad = pad
+        self.rect = rect  # x, y, w, h as fractions of the output
+        self.crop = crop_region(pad, aspect, stretch)
+        self.state = self.IDLE
+        self.slot = None
+        self.last = None
+
+    def _active(self, slots):
+        """Fingers that count. A palm flag only stops a NEW touch from starting:
+        once a touch is running its finger is followed even if the touchpad
+        flags it as palm (that happens near the pad edge and used to end drags)."""
+        return {s: v for s, v in slots.items()
+                if v.id >= 0 and (not v.palm
+                                  or (self.state == self.TOUCH and s == self.slot))}
+
+    def map(self, x, y):
+        p = self.pad
+        cx0, cx1, cy0, cy1 = self.crop
+        u = (x - p.minx) / (p.maxx - p.minx)
+        v = (y - p.miny) / (p.maxy - p.miny)
+        u = clamp01((u - cx0) / (cx1 - cx0))
+        v = clamp01((v - cy0) / (cy1 - cy0))
+        rx, ry, rw, rh = self.rect
+        return (round((rx + u * rw) * AXIS_MAX),
+                round((ry + v * rh) * AXIS_MAX))
+
+    def frame(self, slots, now=0.0):
+        active = self._active(slots)
+        if self.state == self.IDLE:
+            if len(active) == 1:
+                (s, v), = active.items()
+                self.slot = s
+                self.state = self.TOUCH
+                self.last = self.map(v.x, v.y)
+                self.sink.down(*self.last)
+            elif active:
+                self.state = self.WAIT       # several fingers at once: ignore
+        elif self.state == self.TOUCH:
+            v = active.get(self.slot)
+            if v is None:
+                self.release()
+                self.state = self.WAIT if active else self.IDLE
+            else:
+                pos = self.map(v.x, v.y)
+                if pos != self.last:
+                    self.last = pos
+                    self.sink.move(*pos)
+        elif not active:                     # WAIT: until everything lifts
+            self.state = self.IDLE
+
+    def release(self):
+        if self.state == self.TOUCH:
+            self.sink.up()
+        self.slot = None
+        self.last = None
+        self.state = self.IDLE
+
+    # the physical click and timers only matter in pointer mode
+    def button(self, value):
+        pass
+
+    def deadline(self):
+        return None
+
+    def tick(self, now):
+        pass
+
+
+class PointerMapper(Mapper):
+    """Pen-tablet style: the cursor follows the finger; a tap or a physical
+    click presses the left button. Sink needs move(x, y), press(), release()."""
+
+    TAP_TIME = 0.20      # max finger-down time for a tap (s)
+    TAP_MOVE = 0.03      # max travel for a tap (fraction of pad width)
+    DRAG_WINDOW = 0.30   # touch again within this after a tap -> hold (drag)
+    CLICK_HOLD = 0.06    # how long a tap keeps the button down (s)
+
+    def __init__(self, *a, **kw):
+        super().__init__(*a, **kw)
+        self.held = False
+        self.phys = False
+        self.committed = False   # set once a press has happened (used by AimMapper)
+        self.release_at = None
+        self.last_tap = None
+        self._reset_finger()
+
+    def _reset_finger(self):
+        self.down_t = None
+        self.down_raw = None
+        self.moved = False
+        self.drag = False
+
+    def _press(self):
+        self.release_at = None
+        self.committed = True
+        if not self.held:
+            self.held = True
+            self.sink.press()
+
+    def _release(self):
+        self.release_at = None
+        if self.held:
+            self.held = False
+            self.sink.release()
+
+    def _finger_up(self, now, cancel=False):
+        if cancel:
+            if self.drag and not self.phys:
+                self._release()
+            self.last_tap = None
+        elif self.drag:
+            if not self.phys:
+                self._release()
+            self.last_tap = None
+        elif not self.moved and not self.phys and now - self.down_t < self.TAP_TIME:
+            self._press()
+            self.release_at = now + self.CLICK_HOLD
+            self.last_tap = now
+        else:
+            self.last_tap = None
+        self.slot = None
+        self._reset_finger()
+
+    def frame(self, slots, now=0.0):
+        active = self._active(slots)
+        if self.state == self.IDLE:
+            if len(active) == 1:
+                (s, v), = active.items()
+                self.slot = s
+                self.state = self.TOUCH
+                self.last = self.map(v.x, v.y)
+                self.sink.move(*self.last)
+                self.down_t, self.down_raw, self.moved = now, (v.x, v.y), False
+                if self.last_tap is not None and now - self.last_tap < self.DRAG_WINDOW:
+                    self.drag = True
+                    self._press()
+            elif active:
+                self.state = self.WAIT
+        elif self.state == self.TOUCH:
+            v = active.get(self.slot)
+            if v is None:
+                gone = slots.get(self.slot)
+                self._finger_up(now, cancel=gone is not None and gone.palm)
+                self.state = self.WAIT if active else self.IDLE
+            else:
+                pos = self.map(v.x, v.y)
+                if pos != self.last:
+                    self.last = pos
+                    self.sink.move(*pos)
+                thr = self.TAP_MOVE * (self.pad.maxx - self.pad.minx)
+                if (abs(v.x - self.down_raw[0]) > thr
+                        or abs(v.y - self.down_raw[1]) > thr):
+                    self.moved = True
+        elif not active:
+            self.state = self.IDLE
+
+    def button(self, value):
+        if value == 1:
+            self.phys = True
+            self._press()
+        elif value == 0:
+            self.phys = False
+            if not self.drag:
+                self._release()
+
+    def deadline(self):
+        return self.release_at
+
+    def tick(self, now):
+        if self.release_at is not None and now >= self.release_at:
+            self._release()
+
+    def release(self):
+        self._release()
+        self.slot = None
+        self.last = None
+        self.last_tap = None
+        self.state = self.IDLE
+        self._reset_finger()
+
+
+class DirectMapper(PointerMapper):
+    """Touchscreen feel with a visible cursor: finger down presses (after a
+    tiny settle delay), moving drags, lifting releases. Same sink as
+    PointerMapper."""
+
+    LIFT = 3
+    MIN_HOLD = 0.05   # keep very short taps down long enough for the emulator
+    SETTLE = 0.05     # wait this long before pressing, so a two-finger gesture
+                      # can be told apart from a touch
+    GRACE = 0.06      # a finger that vanishes and comes straight back close by
+    NEAR = 0.08       # (pad-edge glitch) continues the same drag
+
+    def __init__(self, *a, **kw):
+        super().__init__(*a, **kw)
+        self.press_t = None
+        self.press_at = None
+        self.lift_at = None
+        self.raw = (0, 0)
+
+    def _commit(self, now):
+        self.press_at = None
+        self._press()
+        self.press_t = now
+
+    def _near(self, v):
+        thr = self.NEAR * (self.pad.maxx - self.pad.minx)
+        return abs(v.x - self.raw[0]) <= thr and abs(v.y - self.raw[1]) <= thr
+
+    def _begin(self, s, v, now):
+        self.slot = s
+        self.state = self.TOUCH
+        self.raw = (v.x, v.y)
+        self.last = self.map(v.x, v.y)
+        self.sink.move(*self.last)
+        self.press_at = now + self.SETTLE
+
+    def _follow(self, v, now):
+        self.raw = (v.x, v.y)
+        pos = self.map(v.x, v.y)
+        if pos != self.last:
+            self.last = pos
+            self.sink.move(*pos)
+        self.tick(now)
+
+    def _finish(self, now):
+        self.lift_at = None
+        if now - self.press_t < self.MIN_HOLD:
+            self.release_at = self.press_t + self.MIN_HOLD
+        else:
+            self._release()
+        self.state = self.IDLE
+
+    def frame(self, slots, now=0.0):
+        active = self._active(slots)
+        if self.state == self.IDLE:
+            if len(active) == 1:
+                (s, v), = active.items()
+                self._begin(s, v, now)
+            elif active:
+                self.state = self.WAIT
+        elif self.state == self.TOUCH:
+            v = active.get(self.slot)
+            if v is not None:
+                self._follow(v, now)
+            else:
+                self.slot = None
+                if self.press_at is not None:      # lifted before settling: quick tap
+                    self._commit(now)
+                    self.release_at = now + self.MIN_HOLD
+                    self.state = self.WAIT if active else self.IDLE
+                else:                              # maybe a glitch: wait a moment
+                    self.state = self.LIFT
+                    self.lift_at = now + self.GRACE
+        elif self.state == self.LIFT:
+            near = [(s, v) for s, v in active.items() if self._near(v)]
+            if len(active) == 1 and near:          # same finger came back
+                s, v = near[0]
+                self.slot = s
+                self.state = self.TOUCH
+                self.lift_at = None
+                self._follow(v, now)
+            elif active:                           # somewhere else: old touch is over
+                self._finish(now)
+                self.frame(slots, now)
+        elif not active:
+            self.state = self.IDLE
+
+    def tick(self, now):
+        if self.state == self.LIFT and now >= self.lift_at:
+            self._finish(now)
+        if self.press_at is not None and self.state == self.TOUCH and now >= self.press_at:
+            self._commit(now)
+        super().tick(now)
+
+    def deadline(self):
+        times = [t for t in (self.press_at, self.release_at, self.lift_at) if t is not None]
+        return min(times) if times else None
+
+    def button(self, value):
+        pass   # the finger already holds the button
+
+    def release(self):
+        self.press_at = None
+        self.lift_at = None
+        super().release()
+
+
+class AimMapper:
+    """Direct mode plus a two-finger aim gesture.
+
+    In direct mode, a stationary two-finger tap toggles aim mode on.
+    In aim mode, one finger moves the cursor and taps/clicks; moving two
+    fingers together moves the cursor without pressing the mouse button.
+    A stationary two-finger tap toggles aim mode off.
+    """
+
+    GESTURE_TIME = 0.40
+    TWO_FINGER_MOVE = 0.012  # fraction of pad width; reject tiny sensor jitter
+
+    def __init__(self, sink, pad, rect, aspect, stretch=False, notify=None):
+        self.direct = DirectMapper(sink, pad, rect, aspect, stretch)
+        self.aim = PointerMapper(sink, pad, rect, aspect, stretch)
+        self.cur = self.direct
+        self.notify = notify or (lambda msg: None)
+        self.gesture = False
+        self.first_down = 0.0
+        self.n = 0
+        self.two_start = None
+        self.two_last = None
+        self.two_dragged = False
+
+    def _switch(self, to, announce=False):
+        self.cur.release()
+        self.cur = to
+        if to is self.aim:
+            self.aim.committed = False
+        if self.n:
+            to.state = to.WAIT
+        # Gesture notifications are deliberately suppressed.
+
+    @staticmethod
+    def _centroid(active):
+        values = list(active.values())
+        return (sum(v.x for v in values) / len(values),
+                sum(v.y for v in values) / len(values))
+
+    def _two_finger_frame(self, active, now):
+        center = self._centroid(active)
+        if self.two_start is None:
+            self.two_start = center
+            self.two_last = center
+            self.two_dragged = False
+            return
+
+        dx = center[0] - self.two_start[0]
+        dy = center[1] - self.two_start[1]
+        threshold = self.TWO_FINGER_MOVE * (self.aim.pad.maxx - self.aim.pad.minx)
+        if not self.two_dragged and (dx * dx + dy * dy) ** 0.5 > threshold:
+            self.two_dragged = True
+
+        if self.two_dragged:
+            pos = self.aim.map(*center)
+            if pos != self.two_last_pos:
+                self.aim.sink.move(*pos)
+                self.two_last_pos = pos
+        self.two_last = center
+
+    def frame(self, slots, now=0.0):
+        active = {s: v for s, v in slots.items() if v.id >= 0 and not v.palm}
+        n = len(active)
+        if n and not self.n:
+            self.first_down = now
+        self.n = n
+
+        if self.cur is self.aim and n >= 2:
+            if not self.gesture:
+                self.cur.release()
+                self.gesture = True
+                self.two_start = None
+                self.two_last_pos = None
+            self._two_finger_frame(active, now)
+            return
+
+        if self.gesture:
+            if n > 0 and self.cur is self.direct:
+                center = self._centroid(active)
+                if self.two_start is None:
+                    self.two_start = center
+                else:
+                    dx = center[0] - self.two_start[0]
+                    dy = center[1] - self.two_start[1]
+                    threshold = self.TWO_FINGER_MOVE * (
+                        self.direct.pad.maxx - self.direct.pad.minx)
+                    if (dx * dx + dy * dy) ** 0.5 > threshold:
+                        self.two_dragged = True
+            if n == 0:
+                was_two_drag = self.two_dragged
+                self.gesture = False
+                if (not was_two_drag and now - self.first_down < self.GESTURE_TIME):
+                    self._switch(self.direct if self.cur is self.aim else self.aim)
+                self.two_start = self.two_last = None
+                self.two_last_pos = None
+                self.two_dragged = False
+            return
+
+        # In direct mode, two fingers are reserved for the mode-toggle tap.
+        if n >= 2 and self.cur is self.direct and not self.cur.held:
+            self.cur.release()
+            self.gesture = True
+            self.two_start = self.two_last = None
+            self.two_dragged = False
+            return
+
+        self.cur.frame(slots, now)
+        self._maybe_exit()
+
+    def _maybe_exit(self):
+        a = self.aim
+        if self.cur is a and a.committed and not a.held and a.release_at is None:
+            self._switch(self.direct)
+
+    def button(self, value):
+        if not self.gesture:
+            self.cur.button(value)
+            self._maybe_exit()
+
+    def deadline(self):
+        return self.cur.deadline()
+
+    def tick(self, now):
+        self.cur.tick(now)
+        self._maybe_exit()
+
+    def release(self):
+        self.gesture = False
+        self.two_start = self.two_last = None
+        self.two_last_pos = None
+        self.two_dragged = False
+        self.direct.release()
+        self.aim.release()
+
+
+# --------------------------------------------------------------------------
+# evdev side
+# --------------------------------------------------------------------------
+
+class UInputSink:
+    def __init__(self):
+        from evdev import AbsInfo, UInput, ecodes as e
+        self.e = e
+        ai = lambda hi: AbsInfo(0, 0, hi, 0, 0, 0)
+        cap = {
+            e.EV_KEY: [e.BTN_TOUCH],
+            e.EV_ABS: [
+                (e.ABS_X, ai(AXIS_MAX)),
+                (e.ABS_Y, ai(AXIS_MAX)),
+                (e.ABS_MT_SLOT, ai(3)),
+                (e.ABS_MT_TRACKING_ID, ai(65535)),
+                (e.ABS_MT_POSITION_X, ai(AXIS_MAX)),
+                (e.ABS_MT_POSITION_Y, ai(AXIS_MAX)),
+            ],
+        }
+        self.ui = UInput(cap, name=NAME, input_props=[e.INPUT_PROP_DIRECT])
+        self.tid = 0
+
+    def _pos(self, x, y):
+        w, e = self.ui.write, self.e
+        w(e.EV_ABS, e.ABS_MT_POSITION_X, x)
+        w(e.EV_ABS, e.ABS_MT_POSITION_Y, y)
+        w(e.EV_ABS, e.ABS_X, x)
+        w(e.EV_ABS, e.ABS_Y, y)
+
+    def down(self, x, y):
+        w, e = self.ui.write, self.e
+        self.tid = self.tid % 65534 + 1
+        w(e.EV_ABS, e.ABS_MT_SLOT, 0)
+        w(e.EV_ABS, e.ABS_MT_TRACKING_ID, self.tid)
+        self._pos(x, y)
+        w(e.EV_KEY, e.BTN_TOUCH, 1)
+        self.ui.syn()
+
+    def move(self, x, y):
+        self.ui.write(self.e.EV_ABS, self.e.ABS_MT_SLOT, 0)
+        self._pos(x, y)
+        self.ui.syn()
+
+    def up(self):
+        w, e = self.ui.write, self.e
+        w(e.EV_ABS, e.ABS_MT_SLOT, 0)
+        w(e.EV_ABS, e.ABS_MT_TRACKING_ID, -1)
+        w(e.EV_KEY, e.BTN_TOUCH, 0)
+        self.ui.syn()
+
+    def close(self):
+        self.ui.close()
+
+
+class PointerSink:
+    """Virtual absolute pointer (like a VM tablet): moves the real cursor."""
+
+    def __init__(self):
+        from evdev import AbsInfo, UInput, ecodes as e
+        self.e = e
+        ai = AbsInfo(0, 0, AXIS_MAX, 0, 0, 0)
+        cap = {e.EV_KEY: [e.BTN_LEFT], e.EV_ABS: [(e.ABS_X, ai), (e.ABS_Y, ai)]}
+        self.ui = UInput(cap, name=NAME_PTR)
+
+    def move(self, x, y):
+        self.ui.write(self.e.EV_ABS, self.e.ABS_X, x)
+        self.ui.write(self.e.EV_ABS, self.e.ABS_Y, y)
+        self.ui.syn()
+
+    def press(self):
+        self.ui.write(self.e.EV_KEY, self.e.BTN_LEFT, 1)
+        self.ui.syn()
+
+    def release(self):
+        self.ui.write(self.e.EV_KEY, self.e.BTN_LEFT, 0)
+        self.ui.syn()
+
+    def close(self):
+        self.ui.close()
+
+
+def find_touchpad(path=None):
+    from evdev import InputDevice, ecodes as e, list_devices
+    if path:
+        return InputDevice(path)
+    found = []
+    for p in list_devices():
+        try:
+            d = InputDevice(p)
+        except OSError:
+            continue
+        caps = d.capabilities()
+        abs_codes = [c[0] if isinstance(c, tuple) else c for c in caps.get(e.EV_ABS, [])]
+        if (d.name not in (NAME, NAME_PTR)
+                and e.ABS_MT_POSITION_X in abs_codes
+                and e.BTN_TOOL_FINGER in caps.get(e.EV_KEY, [])):
+            found.append(d)
+    found.sort(key=lambda d: "touchpad" not in d.name.lower())
+    if not found:
+        raise SystemExit("no touchpad found (are you in the 'input' group?)")
+    return found[0]
+
+
+def run(args):
+    from evdev import ecodes as e
+
+    cfg = load_config()
+    if not cfg:
+        notify("Not calibrated. Focus the emulator and run: touchpad-touch calibrate")
+        return 1
+    if running_pid():
+        notify("Already running.")
+        return 1
+
+    dev = find_touchpad(args.device)
+    ax, ay = dev.absinfo(e.ABS_MT_POSITION_X), dev.absinfo(e.ABS_MT_POSITION_Y)
+    pad = Pad(ax.min, ax.max, ay.min, ay.max, ax.resolution, ay.resolution)
+
+    mode_name = cfg.get("mode", "direct")
+    if mode_name == "touch":
+        sink, cls = UInputSink(), Mapper
+    else:
+        sink = PointerSink()
+        if mode_name == "pointer":
+            cls = PointerMapper
+        else:
+            cls = AimMapper if cfg.get("aim", True) else DirectMapper
+    cfg_mtime = CONFIG.stat().st_mtime
+
+    def make_mapper(cfg):
+        args = (sink, pad, cfg["rect"], cfg["aspect"], cfg.get("stretch", True))
+        return cls(*args, notify=notify) if cls is AimMapper else cls(*args)
+
+    mapper = make_mapper(cfg)
+    stop = []
+    signal.signal(signal.SIGTERM, lambda *_: stop.append(1))
+    signal.signal(signal.SIGINT, lambda *_: stop.append(1))
+
+    try:
+        dev.grab()
+    except OSError as err:
+        sink.close()
+        notify(f"Could not grab {dev.name}: {err}")
+        return 1
+    PIDFILE.write_text(str(os.getpid()))
+    notify(f"Touch mode ON ({mode_name}, {dev.name})")
+
+    slots = defaultdict(Slot)
+    cur = 0
+    try:
+        while not stop:
+            try:
+                mtime = CONFIG.stat().st_mtime
+                if mtime != cfg_mtime:       # recalibrated while running
+                    cfg_mtime = mtime
+                    new = load_config()
+                    if new:
+                        mapper.release()
+                        mapper = make_mapper(new)
+            except OSError:
+                pass
+            dl = mapper.deadline()
+            timeout = 0.25 if dl is None else max(0.0, min(0.25, dl - time.monotonic()))
+            ready, _, _ = select.select([dev.fd], [], [], timeout)
+            mapper.tick(time.monotonic())
+            if not ready:
+                continue
+            try:
+                events = list(dev.read())
+            except BlockingIOError:
+                continue
+            for ev in events:
+                if ev.type == e.EV_ABS:
+                    if ev.code == e.ABS_MT_SLOT:
+                        cur = ev.value
+                    elif ev.code == e.ABS_MT_TRACKING_ID:
+                        slots[cur].id = ev.value
+                        slots[cur].palm = False
+                    elif ev.code == e.ABS_MT_POSITION_X:
+                        slots[cur].x = ev.value
+                    elif ev.code == e.ABS_MT_POSITION_Y:
+                        slots[cur].y = ev.value
+                    elif ev.code == e.ABS_MT_TOOL_TYPE:
+                        slots[cur].palm = ev.value == MT_TOOL_PALM
+                elif ev.type == e.EV_KEY:
+                    if ev.code == e.BTN_LEFT and ev.value in (0, 1):
+                        mapper.button(ev.value)
+                elif ev.type == e.EV_SYN:
+                    if ev.code == e.SYN_REPORT:
+                        mapper.frame(slots, time.monotonic())
+                    elif ev.code == e.SYN_DROPPED:
+                        mapper.release()
+                        slots.clear()
+    finally:
+        mapper.release()
+        try:
+            dev.ungrab()
+        except OSError:
+            pass
+        sink.close()
+        try:
+            PIDFILE.unlink()
+        except OSError:
+            pass
+        notify("Touch mode OFF")
+    return 0
+
+
+# --------------------------------------------------------------------------
+# commands
+# --------------------------------------------------------------------------
+
+def stop_running():
+    pid = running_pid()
+    if not pid:
+        return False
+    os.kill(pid, signal.SIGTERM)
+    for _ in range(40):
+        if running_pid() is None:
+            break
+        select.select([], [], [], 0.05)
+    return True
+
+
+def toggle(_args):
+    if stop_running():
+        return 0
+    if not load_config():
+        notify("Not calibrated. Focus the emulator and run: touchpad-touch calibrate")
+        return 1
+    subprocess.Popen([sys.executable, os.path.abspath(__file__), "run"],
+                     start_new_session=True,
+                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                     stderr=subprocess.DEVNULL)
+    return 0
+
+
+def calibrate(_args):
+    was_running = stop_running()   # slurp needs the normal touchpad pointer
+    try:
+        out = json.loads(subprocess.check_output(["niri", "msg", "-j", "focused-output"]))
+        lg = out["logical"]
+        lx, ly, lw, lh = lg["x"], lg["y"], lg["width"], lg["height"]
+    except Exception as err:
+        notify(f"Could not read the focused output from niri: {err}")
+        return 1
+
+    notify("Drag a box over the emulator's BOTTOM screen")
+    res = subprocess.run(["slurp", "-f", "%x %y %w %h"], capture_output=True, text=True)
+    if res.returncode != 0 or not res.stdout.strip():
+        notify("Calibration cancelled.")
+        return 1
+    x, y, w, h = (int(v) for v in res.stdout.split())
+
+    x0, y0 = clamp01((x - lx) / lw), clamp01((y - ly) / lh)
+    x1, y1 = clamp01((x + w - lx) / lw), clamp01((y + h - ly) / lh)
+    cfg = load_config() or {}
+    cfg.update(rect=[x0, y0, x1 - x0, y1 - y0], aspect=w / h, output=out.get("name"))
+    STATE_DIR.mkdir(parents=True, exist_ok=True)
+    CONFIG.write_text(json.dumps(cfg, indent=2))
+    notify("Calibration saved. Toggle touch mode to use it.")
+    if was_running:
+        return toggle(None)
+    return 0
+
+
+def debug(args):
+    """Print what the touchpad reports (fingers, palm flags, edge positions)."""
+    from evdev import ecodes as e
+    dev = find_touchpad(args.device)
+    ax, ay = dev.absinfo(e.ABS_MT_POSITION_X), dev.absinfo(e.ABS_MT_POSITION_Y)
+    print(f"{dev.name}: x {ax.min}..{ax.max}, y {ay.min}..{ay.max}  (Ctrl+C to stop)")
+    pos, cur = defaultdict(lambda: [0, 0]), 0
+    pct = lambda s: f"{(pos[s][0] - ax.min) * 100 // (ax.max - ax.min)}%," \
+                    f"{(pos[s][1] - ay.min) * 100 // (ay.max - ay.min)}%"
+    try:
+        while True:
+            select.select([dev.fd], [], [])
+            for ev in dev.read():
+                if ev.type != e.EV_ABS:
+                    continue
+                if ev.code == e.ABS_MT_SLOT:
+                    cur = ev.value
+                elif ev.code == e.ABS_MT_POSITION_X:
+                    pos[cur][0] = ev.value
+                elif ev.code == e.ABS_MT_POSITION_Y:
+                    pos[cur][1] = ev.value
+                elif ev.code == e.ABS_MT_TRACKING_ID:
+                    what = "UP  " if ev.value == -1 else f"DOWN id={ev.value}"
+                    print(f"{time.monotonic():10.3f} slot {cur} {what} at {pct(cur)}")
+                elif ev.code == e.ABS_MT_TOOL_TYPE:
+                    kind = "PALM" if ev.value == MT_TOOL_PALM else "finger"
+                    print(f"{time.monotonic():10.3f} slot {cur} tool={kind} at {pct(cur)}")
+    except KeyboardInterrupt:
+        return 0
+
+
+def mode(args):
+    cfg = load_config() or {}
+    if args.mode is None:
+        print(cfg.get("mode", "direct"))
+        return 0
+    was_running = stop_running()
+    cfg["mode"] = args.mode
+    STATE_DIR.mkdir(parents=True, exist_ok=True)
+    CONFIG.write_text(json.dumps(cfg, indent=2))
+    notify(f"Mode: {args.mode}")
+    return toggle(None) if was_running else 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd")
+    r = sub.add_parser("run", help="run in the foreground")
+    r.add_argument("--device", help="touchpad event device, e.g. /dev/input/event5")
+    sub.add_parser("toggle", help="start/stop touch mode")
+    sub.add_parser("calibrate", help="select the emulator's bottom screen")
+    d = sub.add_parser("debug", help="print what the touchpad reports")
+    d.add_argument("--device")
+    m = sub.add_parser("mode", help="show or set the mode")
+    m.add_argument("mode", nargs="?", choices=["direct", "pointer", "touch"])
+    args = ap.parse_args()
+    cmd = {"run": run, "toggle": toggle, "calibrate": calibrate, "mode": mode, "debug": debug}.get(args.cmd)
+    if cmd is None:
+        ap.print_help()
+        return 2
+    try:
+        return cmd(args)
+    except SystemExit:
+        raise
+    except Exception as err:
+        notify(f"Error: {err}")
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
