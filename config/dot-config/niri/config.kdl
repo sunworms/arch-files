@@ -66,12 +66,6 @@ binds {
     Mod+Space repeat=false {
         toggle-overview
     }
-    Mod+G hotkey-overlay-title="Touchpad as touchscreen: toggle" repeat=false {
-        spawn "~/.local/bin/touchpad-touch" "toggle"
-    }
-    Mod+Shift+G hotkey-overlay-title="Touchpad as touchscreen: calibrate" repeat=false {
-        spawn "~/.local/bin/touchpad-touch" "calibrate"
-    }
     Mod+Shift+Escape allow-inhibiting=false {
         toggle-keyboard-shortcuts-inhibit
     }
