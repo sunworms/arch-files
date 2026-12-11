@@ -129,6 +129,7 @@ uwsm
 volantes-cursors
 vulkan-intel
 wayfreeze-git
+wayvnc
 websocat
 wireplumber
 wl-clip-persist
