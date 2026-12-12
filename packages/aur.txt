@@ -1,5 +1,4 @@
 cloudflare-warp-minimal-bin
-chromium-bypass-paywalls-clean
 decman
 dracula-gtk-theme-full
 proton-ge-custom-bin
