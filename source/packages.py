@@ -12,11 +12,4 @@ for pkg_file in pkg_dir.glob("*.txt"):
     else:
         decman.pacman.packages |= set(pkgs)
 
-pkgbuild_root = Path("../pkgbuilds").resolve()
-
-decman.aur.custom_packages |= {
-    CustomPackage(pkg, pkgbuild_directory=pkgbuild_root / pkg)
-    for pkg in ("watt-bin",)
-}
-
 decman.flatpak.packages |= {"org.vinegarhq.Sober"}
