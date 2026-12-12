@@ -5,6 +5,5 @@ decman
 dracula-gtk-theme-full
 proton-ge-custom-bin
 qwarp
-sway-scroll-git
 watt-bin
 xdg-desktop-portal-termfilechooser
