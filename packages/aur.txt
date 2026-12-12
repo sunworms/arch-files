@@ -3,5 +3,5 @@ decman
 dracula-gtk-theme-full
 proton-ge-custom-bin
 qwarp
-watt-bin
+niri-float-sticky
 xdg-desktop-portal-termfilechooser
