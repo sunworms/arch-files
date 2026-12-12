@@ -1,3 +1,4 @@
+chromium-bypass-paywalls-clean
 chromium-widevine-helper
 cloudflare-warp-minimal-bin
 decman
