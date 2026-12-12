@@ -3,7 +3,18 @@ Description=Clear Cache on Login
 
 [Service]
 Type=oneshot
-ExecStart=/bin/sh -c "rm -rf /home/sunny/.config/chromium/Default/Service\\ Worker /home/sunny/.config/chromium/Default/AutofillAiModelCache /home/sunny/.config/chromium/Default/DawnGraphiteCache /home/sunny/.config/chromium/Default/DawnWebGPUCache /home/sunny/.config/chromium/Default/GPUCache /home/sunny/.config/chromium/Default/optimization_guide_hint_cache_store /home/sunny/.sentry-native && find /home/sunny/.cache -mindepth 1 -maxdepth 1 ! -name 'awww' -exec rm -rf {} +"
+ExecStart=/usr/bin/find %h/.config/chromium/Default %h/.config/net.imput.helium/Default \
+  -maxdepth 1 \( \
+    -name 'Service Worker' -o \
+    -name 'AutofillAiModelCache' -o \
+    -name 'DawnGraphiteCache' -o \
+    -name 'DawnWebGPUCache' -o \
+    -name 'GPUCache' -o \
+    -name 'optimization_guide_hint_cache_store' \
+  \) -exec rm -rf {} +
+
+ExecStart=/usr/bin/rm -rf %h/.sentry-native
+ExecStart=/usr/bin/find %h/.cache -mindepth 1 -maxdepth 1 ! -name 'awww' -exec rm -rf {} +
 
 [Install]
 WantedBy=default.target
