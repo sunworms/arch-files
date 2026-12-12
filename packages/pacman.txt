@@ -124,6 +124,7 @@ unzip
 upower
 uv
 vulkan-intel
+wayvnc
 websocat
 wireplumber
 wl-clip-persist

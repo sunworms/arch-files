@@ -4,4 +4,5 @@ dracula-gtk-theme-full
 proton-ge-custom-bin
 qwarp
 niri-float-sticky
+watt-bin
 xdg-desktop-portal-termfilechooser
