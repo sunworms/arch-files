@@ -1,3 +1,4 @@
+chromium-widevine-helper
 cloudflare-warp-minimal-bin
 decman
 dracula-gtk-theme-full

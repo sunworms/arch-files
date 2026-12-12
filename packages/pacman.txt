@@ -12,6 +12,7 @@ brightnessctl
 btrfs-progs
 chaotic-keyring
 chaotic-mirrorlist
+chromium
 copyq
 curl
 dnsmasq
@@ -47,7 +48,6 @@ gst-plugins-good
 gst-plugins-ugly
 gtklock
 gvfs-mtp
-helium-browser-bin
 hyfetch
 hyprpicker
 imagemagick
