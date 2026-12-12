@@ -485,6 +485,7 @@ layout {
         width 2
     }
     focus-ring {
+        off
         width 2
     }
     shadow {
@@ -524,6 +525,13 @@ window-rule {
 }
 
 window-rule {
+    match is-active=false
+    exclude title=r#"^(Picture in picture|Picture-in-Picture|Spotify)$"#
+
+    opacity 0.9
+}
+
+window-rule {
     match app-id=r#"^org\.wezfurlong\.wezterm$"#
 
     default-column-width
@@ -551,7 +559,6 @@ window-rule {
 
 window-rule {
     match title="^Picture-in-Picture$"
-    match app-id="^helium$" title="^Spotify$"
 
     open-floating true
     default-floating-position x=1100 y=225
@@ -559,15 +566,10 @@ window-rule {
 
 window-rule {
     match title="^Picture in picture$"
+    match app-id="^helium$" title="^Spotify$"
 
     open-floating true
-    default-floating-position x=1100 y=225
-    default-column-width {
-        fixed 525
-    }
-    default-window-height {
-        fixed 295
-    }
+    default-floating-position x=1250 y=225
 }
 
 window-rule {
