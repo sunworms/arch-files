@@ -3,6 +3,6 @@ decman
 dracula-gtk-theme-full
 proton-ge-custom-bin
 qwarp
-niri-float-sticky
+sway-scroll-git
 watt-bin
 xdg-desktop-portal-termfilechooser

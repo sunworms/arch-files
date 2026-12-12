@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Scroll (UWSM)
+Comment=Start Scroll managed by uwsm
+Exec=uwsm start -N "Scroll" -D scroll -C "Scroll" scroll.desktop
+DesktopNames=scroll
+Type=Application
