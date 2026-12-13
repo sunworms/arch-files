@@ -106,3 +106,5 @@
 
 [web]
 	browser = "chromium"
+
+# vim: ft=gitconfig

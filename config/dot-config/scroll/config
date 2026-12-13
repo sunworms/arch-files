@@ -288,3 +288,5 @@ bindsym $mod+z scratchpad show
 
 # Reload (niri reloads automatically)
 bindsym $mod+Shift+c reload
+
+# vim: ft=swayconfig

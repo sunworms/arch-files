@@ -3,3 +3,5 @@ env=PATH='/usr/bin'
 env=TERMCMD='/usr/bin/foot --app-id=xdg_filechooser --window-size-pixels=800x700'
 cmd='/usr/share/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh'
 default_dir=$HOME
+
+# vim: ft=conf
