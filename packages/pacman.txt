@@ -30,7 +30,7 @@ fish
 fisher
 flatpak
 foot-git
-fuzzel
+fuzzel-git
 fzf
 git
 git-lfs
