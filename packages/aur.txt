@@ -6,4 +6,3 @@ dracula-gtk-theme-full
 proton-ge-custom-bin
 qwarp
 watt-bin
-xdg-desktop-portal-termfilechooser

@@ -29,7 +29,7 @@ ffmpeg
 fish
 fisher
 flatpak
-foot
+foot-git
 fuzzel
 fzf
 git
@@ -137,6 +137,7 @@ wl-mirror
 wl-screenrec
 wpa_supplicant
 xdg-desktop-portal-gtk
+xdg-desktop-portal-termfilechooser-hunkyburrito-git
 xdg-desktop-portal-wlr
 xfce4-notifyd
 xfce4-panel
