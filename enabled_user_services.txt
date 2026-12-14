@@ -5,7 +5,7 @@ idle-inhibit.service
 kanata.service
 mate-polkit.service
 nm-applet.service
+qwarp.service
 rclone-gdrive.service
-warp-taskbar.service
 wl-clip-persist.service
 xfce4-panel.service
