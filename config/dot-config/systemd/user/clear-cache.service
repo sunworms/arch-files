@@ -3,15 +3,15 @@ Description=Clear Cache on Login
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/find %h/.config/chromium/Default %h/.config/net.imput.helium/Default \
-  -maxdepth 1 \( \
+ExecStart=-/usr/bin/find %h/.config/chromium/Default %h/.config/net.imput.helium/Default \
+  -maxdepth 1 ( \
     -name 'Service Worker' -o \
     -name 'AutofillAiModelCache' -o \
     -name 'DawnGraphiteCache' -o \
     -name 'DawnWebGPUCache' -o \
     -name 'GPUCache' -o \
     -name 'optimization_guide_hint_cache_store' \
-  \) -exec rm -rf {} +
+  ) -exec rm -rf {} +
 
 ExecStart=/usr/bin/rm -rf %h/.sentry-native
 ExecStart=/usr/bin/find %h/.cache -mindepth 1 -maxdepth 1 ! -name 'awww' -exec rm -rf {} +
