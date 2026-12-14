@@ -6,72 +6,80 @@ mkdir -p "$save_dir"
 
 filename="$save_dir/Screenshot from $(date '+%Y-%m-%d %H-%M-%S').png"
 
-copy_and_notify() {
-    wl-copy --type image/png < "$filename"
+freeze_pid=
+tmpfile=$(mktemp --suffix=.ppm)
+copied_flag=$(mktemp)
+rm -f "$copied_flag"
 
-    notify-send \
-        --app-name=scroll \
-        --icon="$filename" \
-        --urgency=normal \
-        --transient \
-        "Screenshot captured" \
-        "You can paste the image from the clipboard." || true
+unfreeze() {
+    if [[ -n "$freeze_pid" ]]; then
+        kill "$freeze_pid" 2>/dev/null || true
+        wait "$freeze_pid" 2>/dev/null || true
+        freeze_pid=
+    fi
+}
+
+cleanup() {
+    unfreeze
+    rm -f "$tmpfile" "$copied_flag"
+}
+trap cleanup EXIT
+
+open_satty() {
+    satty \
+        --filename "$tmpfile" \
+        --output-filename "$filename" \
+        --disable-notifications \
+        --copy-command "sh -c 'wl-copy --type image/png && touch \"$copied_flag\"'"
+
+    if [[ -f "$filename" ]] || [[ -f "$copied_flag" ]]; then
+        icon_path="$tmpfile"
+        if [[ -f "$filename" ]]; then
+            icon_path="$filename"
+        fi
+
+        notify-send \
+            --app-name=scroll \
+            --icon="$icon_path" \
+            --urgency=normal \
+            --transient \
+            "Screenshot captured" \
+            "You can paste the image from the clipboard." || true
+    fi
 }
 
 case "${1:-region}" in
     region)
-        freeze_pid=
-        tmpfile=$(mktemp --suffix=.png)
-
-        unfreeze() {
-            if [[ -n "$freeze_pid" ]]; then
-                kill "$freeze_pid" 2>/dev/null || true
-                wait "$freeze_pid" 2>/dev/null || true
-                freeze_pid=
-            fi
-        }
-
-        cleanup() {
-            unfreeze
-            rm -f "$tmpfile"
-        }
-        trap cleanup EXIT
-
         wayfreeze &
         freeze_pid=$!
         sleep 0.1
 
         geometry=$(slurp) || exit 0
 
-        grim -g "$geometry" "$tmpfile"
+        grim -t ppm -g "$geometry" "$tmpfile"
         unfreeze
-
-        swappy -f "$tmpfile" -o "$filename"
-
-        if [[ -f "$filename" ]]; then
-            copy_and_notify
-        fi
+        open_satty
         ;;
 
     screen)
         output=$(scrollmsg -t get_outputs |
             jq -er '.[] | select(.focused) | .name')
 
-        grim -o "$output" "$filename"
-        copy_and_notify
+        grim -t ppm -o "$output" "$tmpfile"
+        open_satty
         ;;
 
     window)
         scrollmsg -t get_tree |
             jq -r '.. | select(.focused?) | .rect |
                 "\(.x),\(.y) \(.width)x\(.height)"' |
-            grim -g - "$filename"
-        copy_and_notify
+            grim -t ppm -g - "$tmpfile"
+        open_satty
         ;;
 
     fullscreen)
-        grim "$filename"
-        copy_and_notify
+        grim -t ppm "$tmpfile"
+        open_satty
         ;;
 
     *)

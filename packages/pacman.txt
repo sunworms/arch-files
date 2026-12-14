@@ -109,7 +109,6 @@ sof-firmware
 steam
 stylua
 sudo
-swappy
 sway-audio-idle-inhibit-git
 sway-scroll-git
 swayidle
