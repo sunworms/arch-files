@@ -13,6 +13,7 @@ btrfs-progs
 chaotic-keyring
 chaotic-mirrorlist
 chromium
+cloudflare-warp-bin
 copyq
 curl
 dnsmasq

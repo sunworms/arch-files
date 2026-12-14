@@ -1,0 +1,7 @@
+#!/bin/sh
+# Close the Cloudflare window the first time it appears, then exit.
+# Tries every 0.2s for about 30s.
+for _ in $(seq 150); do
+    scrollmsg '[app_id="^warp-taskbar$"] kill' >/dev/null 2>&1 && exit 0
+    sleep 0.2
+done
