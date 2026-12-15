@@ -133,6 +133,7 @@ wl-clip-persist
 wl-clipboard
 wl-mirror
 wl-screenrec
+wlr-utils
 wpa_supplicant
 xdg-desktop-portal-gtk
 xdg-desktop-portal-termfilechooser-hunkyburrito-git
