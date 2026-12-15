@@ -15,7 +15,7 @@
   "PrivacySandboxAdMeasurementEnabled": false,
   "DefaultGeolocationSetting": 2,
   "DefaultNotificationsSetting": 2,
-  "WebRtcIPHandling": "disable_non_proxied_udp",
+  "WebRtcIPHandling": "default_public_interface_only",
   "ExtensionInstallForcelist": [
     "ddkjiahejlhfcafbddmgiahcphecmpfh",
     "lodcanccmfbpjjpnngindkkmiehimile",
