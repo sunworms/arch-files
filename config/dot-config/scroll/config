@@ -128,17 +128,21 @@ bindsym --locked XF86MonBrightnessUp exec brightnessctl set +5%
 bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
 
 # Screenshots
-bindsym Print exec ~/.local/bin/scroll-screenshot region
-bindsym $mod+Shift+s exec ~/.local/bin/scroll-screenshot region
+bindsym Print exec ~/.local/bin/wlr-screenshot -s
+bindsym $mod+Shift+s exec ~/.local/bin/wlr-screenshot -s
 
-bindsym Ctrl+Print exec ~/.local/bin/scroll-screenshot screen
-bindsym Ctrl+$mod+Shift+s exec ~/.local/bin/scroll-screenshot screen
+bindsym Ctrl+Print exec ~/.local/bin/wlr-screenshot --current-output
+bindsym Ctrl+$mod+Shift+s exec ~/.local/bin/wlr-screenshot --current-output
 
-bindsym Mod1+Print exec ~/.local/bin/scroll-screenshot window
-bindsym Mod1+$mod+Shift+s exec ~/.local/bin/scroll-screenshot window
+bindsym Mod1+Print exec ~/.local/bin/wlr-screenshot --pick-window
+bindsym Mod1+$mod+Shift+s exec ~/.local/bin/wlr-screenshot --pick-window
 
-bindsym $mod+Print exec sh -c 'wl-paste --type image | satty --fullscreen --filename -'
-bindsym Ctrl+Alt+Super+Shift+s exec sh -c 'wl-paste --type image | satty --fullscreen --filename -'
+bindsym $mod+Print exec ~/.local/bin/wlr-screenshot --all
+bindsym Ctrl+Alt+Super+Shift+s exec ~/.local/bin/wlr-screenshot --all
+
+# Alt+Tab
+bindsym Mod1+Tab exec wlr-switcher
+bindsym $mod+Tab exec wlr-switcher
 
 # Close window
 bindsym $mod+q kill
@@ -259,12 +263,6 @@ bindsym $mod+Shift+v focus mode_toggle
 
 # Center
 bindsym $mod+c align center
-
-# Alt+Tab
-bindsym Mod1+Tab focus_ring next
-bindsym Mod1+Shift+Tab focus_ring prev
-bindsym $mod+Tab focus_ring next
-bindsym $mod+Shift+Tab focus_ring prev
 
 # Mouse wheel
 bindsym $mod+button5 workspace next
