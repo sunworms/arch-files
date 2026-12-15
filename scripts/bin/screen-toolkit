@@ -3,7 +3,17 @@
 REC_DIR="$HOME/Videos"
 REC_FILE="$REC_DIR/recording_$(date +'%Y-%m-%d_%H-%M-%S').mp4"
 
-if pgrep -x "wl-screenrec" > /dev/null; then
+recording() { pgrep -f 'wlr-shot record' > /dev/null; }
+
+record() {
+    mkdir -p "$REC_DIR"
+    notify-send "Recording" "$1"
+    shift
+    wlr-shot record -s "$@" "$REC_FILE"
+    [[ -s "$REC_FILE" ]] && notify-send "Recording Saved" "Saved to $REC_FILE"
+}
+
+if recording; then
     SELECTION=$(echo -e "🎨 Color Picker\n✏️ Annotate\n🔤 OCR (Copy Text)\n📷 QR Code Scanner\n🔍 Google Lens\n🛑 Stop Recording" | fuzzel --dmenu -i -p "Screen Toolkit:   ")
 else
     SELECTION=$(echo -e "🎨 Color Picker\n✏️ Annotate\n🔤 OCR (Copy Text)\n📷 QR Code Scanner\n🔍 Google Lens\n🎥 Record Silent\n🔊 Record with System Audio\n🎙️ Record with Mic Audio" | fuzzel --dmenu -i -p "Screen Toolkit:   ")
@@ -11,24 +21,22 @@ fi
 
 case "$SELECTION" in
     "🎨 Color Picker")
-        hyprpicker -a -f hex
+        wlr-peek color --format hex --clipboard
         ;;
     "✏️ Annotate")
-        grim -g "$(slurp)" - | satty --filename - --fullscreen
+        wlr-shot screenshot -s - | satty --filename - --fullscreen
         ;;
     "🔤 OCR (Copy Text)")
-        grim -g "$(slurp)" /tmp/ocr_tmp.png && \
-        tesseract /tmp/ocr_tmp.png stdout 2>/dev/null | wl-copy && \
-        notify-send "OCR" "Text copied to clipboard!" && \
-        rm /tmp/ocr_tmp.png
+        wlr-peek ocr --clipboard && notify-send "OCR" "Text copied to clipboard!"
         ;;
     "📷 QR Code Scanner")
-        grim -g "$(slurp)" - | zbarimg -q --raw - | wl-copy && \
+        wlr-shot screenshot -s - | zbarimg -q --raw - | wl-copy && \
         notify-send "QR Scanner" "Decoded content copied to clipboard!"
         ;;
     "🔍 Google Lens")
         IMG=$(mktemp --suffix=.jpg)
-        if grim -t jpeg -q 85 -g "$(slurp)" "$IMG"; then
+        wlr-shot screenshot -s "$IMG"
+        if [[ -s "$IMG" ]]; then
             notify-send "Google Lens" "Uploading selection..."
             URL=$(curl -s -F "reqtype=fileupload" -F "time=1h" \
                 -F "fileToUpload=@$IMG" \
@@ -42,24 +50,16 @@ case "$SELECTION" in
         rm -f "$IMG"
         ;;
     "🎥 Record Silent")
-        mkdir -p "$REC_DIR"
-        notify-send "Recording" "Select area to start silent recording..."
-        wl-screenrec -g "$(slurp)" -f "$REC_FILE"
+        record "Select area to start silent recording..." --no-audio
         ;;
     "🔊 Record with System Audio")
-        mkdir -p "$REC_DIR"
-        AUDIO_SOURCE=$(wpctl inspect @DEFAULT_AUDIO_SINK@ | grep -oP 'node.name = "\K[^"]+').monitor
-        notify-send "Recording" "Select area (recording desktop audio)..."
-        wl-screenrec --audio --audio-device "$AUDIO_SOURCE" -g "$(slurp)" -f "$REC_FILE"
+        record "Select area (recording desktop audio)..."
         ;;
     "🎙️ Record with Mic Audio")
-        mkdir -p "$REC_DIR"
         MIC_SOURCE=$(wpctl inspect @DEFAULT_AUDIO_SOURCE@ | grep -oP 'node.name = "\K[^"]+')
-        notify-send "Recording" "Select area (recording microphone)..."
-        wl-screenrec --audio --audio-device "$MIC_SOURCE" -g "$(slurp)" -f "$REC_FILE"
+        record "Select area (recording microphone)..." --audio-source "$MIC_SOURCE"
         ;;
     "🛑 Stop Recording")
-        pkill -INT wl-screenrec
-        notify-send "Recording Saved" "Saved to $REC_DIR"
+        pkill -INT -f 'wlr-shot record'
         ;;
 esac

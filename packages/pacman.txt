@@ -39,7 +39,6 @@ gpu-screen-recorder-git
 gpu-screen-recorder-gtk-git
 greetd
 greetd-tuigreet
-grim
 gst-libav
 gst-plugin-pipewire
 gst-plugins-bad
@@ -49,7 +48,6 @@ gtklock
 gvfs-mtp
 helium-browser-bin
 hyfetch
-hyprpicker
 imagemagick
 imv
 intel-media-driver
@@ -104,7 +102,6 @@ ripgrep
 rofimoji
 sameboy
 satty
-slurp
 sof-firmware
 steam
 stylua
@@ -113,7 +110,7 @@ sway-audio-idle-inhibit-git
 sway-scroll-git
 swayidle
 systemd
-tesseract
+tesseract-data-eng
 terminus-font
 tinymist
 tree-sitter-cli
@@ -132,7 +129,6 @@ wireplumber
 wl-clip-persist
 wl-clipboard
 wl-mirror
-wl-screenrec
 wlr-utils
 wpa_supplicant
 xdg-desktop-portal-gtk
