@@ -114,7 +114,8 @@ tesseract-data-eng
 terminus-font
 tinymist
 tree-sitter-cli
-ttf-d2coding-nerd
+ttc-iosevka-ss05
+ttf-nerd-fonts-symbols-mono
 typst
 typstyle
 unrar
