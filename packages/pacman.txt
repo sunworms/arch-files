@@ -135,6 +135,7 @@ wl-screenrec
 wpa_supplicant
 xdg-desktop-portal-gnome
 xdg-desktop-portal-gtk
+xdg-desktop-portal-termfilechooser-hunkyburrito-git
 xfce4-notifyd
 xfce4-panel
 xfce4-power-manager
