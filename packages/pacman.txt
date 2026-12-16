@@ -113,6 +113,7 @@ sudo
 swayidle
 systemd
 tesseract
+tesseract-data-eng
 terminus-font
 tinymist
 tree-sitter-cli
