@@ -12,7 +12,13 @@ ExecStart=-/usr/bin/find %h/.config/chromium/Default %h/.config/net.imput.helium
     -name 'GPUCache' -o \
     -name 'optimization_guide_hint_cache_store' \
   ) -exec rm -rf {} +
-
+ExecStart=-/usr/bin/find %h/.config/chromium %h/.config/net.imput.helium \
+  -maxdepth 1 ( \
+    -name 'component_crx_cache' -o \
+    -name 'CertificateRevocation' -o \
+    -name 'GPUPersistentCache' -o \
+    -name 'DeferredBrowserMetrics' \
+  ) -exec rm -rf {} +
 ExecStart=/usr/bin/rm -rf %h/.sentry-native
 ExecStart=/usr/bin/find %h/.cache -mindepth 1 -maxdepth 1 ! -name 'awww' -exec rm -rf {} +
 
