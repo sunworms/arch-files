@@ -525,13 +525,6 @@ window-rule {
 }
 
 window-rule {
-    match is-active=false
-    exclude title=r#"^(Picture in picture|Picture-in-Picture|Spotify)$"#
-
-    opacity 0.9
-}
-
-window-rule {
     match app-id=r#"^org\.wezfurlong\.wezterm$"#
 
     default-column-width
@@ -575,5 +568,5 @@ window-rule {
 window-rule {
     match title=".+?is sharing a window.$"
 
-    default-floating-position x=3000 y=2000
+    default-floating-position x=10000 y=10000
 }

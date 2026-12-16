@@ -2,6 +2,7 @@ chromium-bypass-paywalls-clean
 cloudflare-mesh-bin
 decman
 dracula-gtk-theme-full
+niri-float-sticky
 proton-ge-custom-bin
 qwarp
 watt-bin
