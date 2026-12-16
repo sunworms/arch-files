@@ -13,7 +13,7 @@ case "$SELECTION" in
     *"Lock")
         gtklock ;;
     *"Logout")
-        scrollmsg exit ;;
+        niri msg action quit --skip-confirmation ;;
     *"Suspend")
         systemctl suspend ;;
     *"Reboot")
