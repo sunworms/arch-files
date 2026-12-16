@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Spotify
+Comment=Music streaming service
+Exec=helium-browser --app=https://open.spotify.com
+Icon=spotify
+Categories=Audio;Music;Player;AudioVideo;
+Terminal=false
+StartupWMClass=chrome-open.spotify.com__-Default

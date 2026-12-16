@@ -24,7 +24,8 @@
     "gebbhagfogifgggkldgodflihgfeippi",
     "jplgfhpmjnbigmhklmmbgecoobifkmpa",
     "clngdbkpkpeebahjckkjfobafhncgmne",
-    "phdhfgijhdakpkhoegpcfjogmablodal"
+    "phdhfgijhdakpkhoegpcfjogmablodal",
+    "ngbmbjfopjhdhhompoijmkjldoilhcgn"
   ],
   "ExtensionSettings": {
     "ddkjiahejlhfcafbddmgiahcphecmpfh": {
@@ -38,7 +39,11 @@
     },
     "phdhfgijhdakpkhoegpcfjogmablodal": {
       "installation_mode": "normal_installed",
-      "update_url": "https://github.com/sunworms/vencord-git-crx/releases/download/crx/updates.xml"
+      "update_url": "https://github.com/sunworms/helium-extensions/releases/download/crx/updates.xml"
+    },
+    "ngbmbjfopjhdhhompoijmkjldoilhcgn": {
+      "installation_mode": "normal_installed",
+      "update_url": "https://github.com/sunworms/helium-extensions/releases/download/crx/updates-remove-preview.xml"
     }
   },
   "ManagedBookmarks": [
@@ -88,32 +93,6 @@
         }
       ],
       "name": "Development"
-    }
-  ],
-  "WebAppInstallForceList": [
-    {
-      "create_desktop_shortcut": true,
-      "custom_name": "Discord",
-      "default_launch_container": "window",
-      "url": "https://discord.com/app"
-    },
-    {
-      "create_desktop_shortcut": true,
-      "custom_name": "Spotify",
-      "default_launch_container": "window",
-      "url": "https://open.spotify.com/"
-    },
-    {
-      "create_desktop_shortcut": true,
-      "custom_name": "WhatsApp",
-      "default_launch_container": "window",
-      "url": "https://web.whatsapp.com/"
-    },
-    {
-      "create_desktop_shortcut": true,
-      "custom_name": "Sable",
-      "default_launch_container": "window",
-      "url": "https://dev.sable.moe/"
     }
   ]
 }
