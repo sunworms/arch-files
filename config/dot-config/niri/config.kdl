@@ -1,6 +1,10 @@
 spawn-sh-at-startup "swayidle -w timeout 300 'gtklock -d' timeout 200 'niri msg action power-off-monitors' after-resume 'niri msg action power-on-monitors' before-sleep 'gtklock -d'"
 spawn-sh-at-startup "niri-float-sticky -title '^Picture-in-Picture$|^Picture in picture$'"
 
+output "Samsung Display Corp. ATNA40HQ01-0  Unknown" {
+    scale 1.8
+}
+
 environment {
     ELECTRON_OZONE_PLATFORM_HINT "auto"
     GTK_USE_PORTAL "1"
@@ -243,6 +247,9 @@ binds {
     }
     Mod+Shift+F {
         fullscreen-window
+    }
+    Mod+Ctrl+Shift+F {
+        toggle-windowed-fullscreen
     }
     Mod+C {
         center-column
