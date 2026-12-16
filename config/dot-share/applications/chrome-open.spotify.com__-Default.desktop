@@ -4,7 +4,7 @@ Type=Application
 Name=Spotify
 Comment=Music streaming service
 Exec=helium-browser --app=https://open.spotify.com
-Icon=spotify
+Icon=/home/sunny/.local/share/icons/spotify.png
 Categories=Audio;Music;Player;AudioVideo;
 Terminal=false
 StartupWMClass=chrome-open.spotify.com__-Default

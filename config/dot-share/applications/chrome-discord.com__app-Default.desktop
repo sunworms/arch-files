@@ -4,7 +4,7 @@ Type=Application
 Name=Discord
 Comment=Chat, talk, and hang out
 Exec=helium-browser --app=https://discord.com/app
-Icon=discord
+Icon=/home/sunny/.local/share/icons/discord.png
 Categories=Network;InstantMessaging;
 Terminal=false
 StartupWMClass=chrome-discord.com__app-Default

@@ -4,7 +4,7 @@ Type=Application
 Name=Sable
 Comment=Almost Stable Matrix Client
 Exec=helium-browser --app=https://dev.sable.moe
-Icon=sable
+Icon=/home/sunny/.local/share/icons/sable.png
 Categories=Network;InstantMessaging;
 Terminal=false
 StartupWMClass=chrome-dev.sable.moe__-Default
