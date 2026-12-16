@@ -86,7 +86,6 @@
       "name": "Development"
     }
   ],
-  "SearchSuggestEnabled": true,
   "WebAppInstallForceList": [
     {
       "create_desktop_shortcut": true,
