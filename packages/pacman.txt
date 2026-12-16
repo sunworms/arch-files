@@ -128,7 +128,7 @@ wireplumber
 wl-clip-persist
 wl-clipboard
 wl-mirror
-wlr-utils
+wl-screenrec
 wpa_supplicant
 xdg-desktop-portal-gnome
 xdg-desktop-portal-gtk
