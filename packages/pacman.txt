@@ -39,6 +39,7 @@ gpu-screen-recorder-git
 gpu-screen-recorder-gtk-git
 greetd
 greetd-tuigreet
+grim
 gst-libav
 gst-plugin-pipewire
 gst-plugins-bad
@@ -48,6 +49,7 @@ gtklock
 gvfs-mtp
 helium-browser-bin
 hyfetch
+hyprpicker
 imagemagick
 imv
 intel-media-driver
@@ -103,13 +105,14 @@ ripgrep
 rofimoji
 sameboy
 satty
+slurp
 sof-firmware
 steam
 stylua
 sudo
 swayidle
 systemd
-tesseract-data-eng
+tesseract
 terminus-font
 tinymist
 tree-sitter-cli
