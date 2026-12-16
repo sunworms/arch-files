@@ -24,7 +24,7 @@
     "gebbhagfogifgggkldgodflihgfeippi",
     "jplgfhpmjnbigmhklmmbgecoobifkmpa",
     "clngdbkpkpeebahjckkjfobafhncgmne",
-    "mcambpfmpjnncfoodejdmehedbkjepmi"
+    "phdhfgijhdakpkhoegpcfjogmablodal"
   ],
   "ExtensionSettings": {
     "ddkjiahejlhfcafbddmgiahcphecmpfh": {
@@ -35,6 +35,10 @@
     },
     "eimadpbcbfnmbkopoojfekhnkhdbieeh": {
       "toolbar_pin": "force_pinned"
+    },
+    "phdhfgijhdakpkhoegpcfjogmablodal": {
+      "installation_mode": "normal_installed",
+      "update_url": "https://github.com/sunworms/vencord-git-crx/releases/download/crx/updates.xml"
     }
   },
   "ManagedBookmarks": [
