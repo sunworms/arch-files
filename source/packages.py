@@ -18,5 +18,3 @@ decman.aur.custom_packages |= {
     CustomPackage(pkg, pkgbuild_directory=pkgbuild_root / pkg)
     for pkg in ("dummy-nautilus",)
 }
-
-decman.flatpak.packages |= {"org.vinegarhq.Sober"}
