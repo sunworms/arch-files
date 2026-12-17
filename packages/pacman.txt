@@ -68,7 +68,6 @@ mpvpaper
 ncdu
 neovim-git
 networkmanager
-niri-git
 noctalia-git
 noto-fonts
 noto-fonts-cjk
@@ -107,6 +106,7 @@ ttc-iosevka-ss05
 ttf-nerd-fonts-symbols-mono
 typst
 typstyle
+umbriel-git
 unrar
 unzip
 upower
@@ -120,13 +120,12 @@ wl-clipboard
 wl-mirror
 wl-screenrec
 wpa_supplicant
-xdg-desktop-portal-gnome
 xdg-desktop-portal-gtk
 xdg-desktop-portal-termfilechooser-hunkyburrito-git
+xdg-desktop-portal-umbriel-git
 xorg-server
 xorg-xhost
 xorg-xinit
-xwayland-satellite-git
 yay
 yazi
 zbar

@@ -1,6 +1,5 @@
 chromium-bypass-paywalls-clean
 cloudflare-mesh-bin
 decman
-niri-float-sticky
 proton-ge-custom-bin
 watt-bin
