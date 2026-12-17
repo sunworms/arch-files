@@ -22,7 +22,7 @@ radius_bottom_left = 8
 radius_bottom_right = 8
 scale = 1.0
 shadow = true
-start = ["workspaces", "group:misc", "group:mpv", "group:music"]
+start = ["workspaces", "group:misc", "group:mpv", "media"]
 thickness = 30
 widget_spacing = 10
 
@@ -298,6 +298,9 @@ polkit_agent = true
 settings_show_advanced = true
 telemetry_enabled = false
 
+[shell.animation]
+enabled = false
+
 [shell.launcher]
 app_grid = true
 compact = true
@@ -400,7 +403,7 @@ custom_image_colorize = true
 glyph = "gender-transgender"
 
 [widget.media]
-album_art_only = true
+album_art_only = false
 max_length = 150
 title_scroll = "on_hover"
 

@@ -30,6 +30,9 @@ lid_close = "noctalia msg session lock-and-suspend"
 scale = 1.8
 hdr = "auto"
 
+[animation]
+enabled = false
+
 [appearance]
 prefer_no_csd = true
 border_width = 2
