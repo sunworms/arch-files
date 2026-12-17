@@ -253,6 +253,9 @@ result_placement = "attached"
 [plugin_settings."elijaharch/wl-screen-mirror"]
 controls_open_near_click = false
 
+[plugin_settings."levi/warp"]
+panel_open_near_click = false
+
 [plugin_settings."noctalia/mpvpaper"]
 video_directory = "/home/sunny/Pictures/walls/videos"
 
@@ -278,6 +281,7 @@ sort_by_usage = false
 clipboard_placement = "attached"
 launcher_placement = "attached"
 transparency_mode = "glass"
+polkit_placement = "attached"
 
 [shell.screenshot]
 directory = "~/Pictures/Screenshots"
