@@ -367,7 +367,7 @@ type = "sysmon"
 visualization = "gauge"
 
 [widget.launcher]
-custom_image = "/nix/store/bd8c06dylsqxd6a7b5xyfky0w390v9rv-assets/NixOS.svg"
+custom_image = "/home/sunny/.arch.svg"
 custom_image_colorize = true
 glyph = "gender-transgender"
 
