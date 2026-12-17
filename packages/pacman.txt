@@ -59,6 +59,7 @@ linux-firmware
 linux-xanmod-edge-x64v3
 localsend
 lsd
+luciole-git
 man-db
 melonds-git
 mesa
@@ -121,11 +122,9 @@ wl-mirror
 wl-screenrec
 wpa_supplicant
 xdg-desktop-portal-gtk
-xdg-desktop-portal-termfilechooser-hunkyburrito-git
 xdg-desktop-portal-umbriel-git
 xorg-server
 xorg-xhost
 xorg-xinit
 yay
-yazi
 zbar

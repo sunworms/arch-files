@@ -277,6 +277,6 @@ default_floating = true
 default_position = { x = 10000, y = 10000, anchor = "top_left" }
 
 [[window_rule]]
-match.app_id = ["^dev.noctalia.Noctalia$", "^dev.noctalia.UmbrielSharePicker$"]
+match.app_id = ["^dev.noctalia.Noctalia$", "^dev.noctalia.UmbrielSharePicker$", "^dev.noctalia.luciole-chooser$"]
 default_floating = true
 default_floating_size_px = { width = 1000, height = 750 }
