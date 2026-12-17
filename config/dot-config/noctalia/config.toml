@@ -312,7 +312,8 @@ polkit_placement = "attached"
 
 [shell.screenshot]
 directory = "~/Pictures/Screenshots"
-remember_last_region = false
+confirm_region = true
+remember_last_region = true
 
 [[shell.session.actions]]
 action = "lock"
