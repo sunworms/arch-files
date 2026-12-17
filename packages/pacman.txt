@@ -66,6 +66,7 @@ ncdu
 neovim-git
 networkmanager
 niri-git
+noctalia-git
 noto-fonts
 noto-fonts-cjk
 noto-fonts-emoji

@@ -1,3 +1,4 @@
+spawn-at-startup "noctalia"
 spawn-sh-at-startup "niri-float-sticky -title '^Picture-in-Picture$|^Picture in picture$|Spotify$'"
 
 output "Samsung Display Corp. ATNA40HQ01-0  Unknown" {
