@@ -49,6 +49,7 @@ jq
 kanata
 lazygit
 less
+lib32-vulkan-intel
 libayatana-appindicator
 libpulse
 libva-intel-driver
