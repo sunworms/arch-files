@@ -1,5 +1,4 @@
-spawn-sh-at-startup "swayidle -w timeout 300 'gtklock -d' timeout 200 'niri msg action power-off-monitors' after-resume 'niri msg action power-on-monitors' before-sleep 'gtklock -d'"
-spawn-sh-at-startup "niri-float-sticky -title '^Picture-in-Picture$|^Picture in picture$'"
+spawn-sh-at-startup "niri-float-sticky -title '^Picture-in-Picture$|^Picture in picture$|Spotify$'"
 
 output "Samsung Display Corp. ATNA40HQ01-0  Unknown" {
     scale 1.8
@@ -40,6 +39,12 @@ gestures {
     }
 }
 
+switch-events {
+    lid-close {
+        spawn "noctalia" "msg" "session" "lock-and-suspend"
+    }
+}
+
 hotkey-overlay {
     skip-at-startup
 }
@@ -49,19 +54,58 @@ binds {
         spawn "foot"
     }
     Mod+A hotkey-overlay-title="Application Launcher" {
-        spawn "fuzzel"
+		    spawn "noctalia" "msg" "panel-toggle" "launcher"
     }
     Mod+V hotkey-overlay-title="Clipboard" {
-        spawn "copyq" "toggle"
+    		spawn "noctalia" "msg" "panel-toggle" "clipboard"
     }
     Mod+Escape hotkey-overlay-title="Logout Menu" {
-        spawn "~/.local/bin/fuzzel-logout-menu"
+    		spawn "noctalia" "msg" "panel-toggle" "session"
     }
-    XF86Launch5 hotkey-overlay-title="Lock the Screen" {
-        spawn "gtklock"
+  	XF86AudioLowerVolume allow-when-locked=true {
+      spawn "noctalia" "msg" "volume-down" "5"
+    }
+    XF86AudioMicMute allow-when-locked=true {
+      spawn "noctalia" "msg" "mic-mute"
+    }
+    XF86AudioMute allow-when-locked=true {
+      spawn "noctalia" "msg" "volume-mute"
+    }
+    XF86AudioNext allow-when-locked=true {
+      spawn "noctalia" "msg" "media" "next"
+    }
+    XF86AudioPlay allow-when-locked=true {
+      spawn "noctalia" "msg" "media" "toggle"
+    }
+    XF86AudioPrev allow-when-locked=true {
+      spawn "noctalia" "msg" "media" "previous"
+    }
+    XF86AudioRaiseVolume allow-when-locked=true {
+      spawn "noctalia" "msg" "volume-up" "5"
+    }
+    XF86Calculator hotkey-overlay-title="Calendar" {
+      spawn "noctalia" "msg" "panel-toggle" "control-center" "calendar"
     }
     XF86Favorites hotkey-overlay-title="Emoji Selector" {
-        spawn "rofimoji" "-a" "copy" "--files" "emojis" "math" "currency_symbols"
+      spawn "noctalia" "msg" "panel-toggle" "launcher" "/emo"
+    }
+    XF86Launch5 hotkey-overlay-title="Lock the Screen" {
+      spawn "noctalia" "msg" "session" "lock"
+    }
+    XF86Launch6 hotkey-overlay-title="Niri Window Switcher" {
+      spawn "noctalia" "msg" "window-switcher"
+    }
+    XF86MonBrightnessDown allow-when-locked=true {
+      spawn "noctalia" "msg" "brightness-down" "5"
+    }
+    XF86MonBrightnessUp allow-when-locked=true {
+      spawn "noctalia" "msg" "brightness-up" "5"
+    }
+    XF86Tools hotkey-overlay-title="Noctalia Settings" {
+      spawn "noctalia" "msg" "settings-toggle"
+    }
+    XF86PowerOff hotkey-overlay-title="Lock and Suspend" {
+        spawn "noctalia" "msg" "session" "lock-and-suspend"
     }
 
     Mod+Shift+Slash {
@@ -78,34 +122,6 @@ binds {
     }
     Ctrl+Alt+Delete {
         quit
-    }
-
-    XF86AudioRaiseVolume allow-when-locked=true {
-        spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%+";
-    }
-    XF86AudioLowerVolume allow-when-locked=true {
-        spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-";
-    }
-    XF86AudioMute allow-when-locked=true {
-        spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle";
-    }
-    XF86AudioMicMute allow-when-locked=true {
-        spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"
-    }
-    XF86AudioPlay allow-when-locked=true {
-        spawn "playerctl" "play-pause"
-    }
-    XF86AudioNext allow-when-locked=true {
-        spawn "playerctl" "next"
-    }
-    XF86AudioPrev allow-when-locked=true {
-        spawn "playerctl" "previous"
-    }
-    XF86MonBrightnessUp allow-when-locked=true {
-        spawn "brightnessctl" "set" "+5%";
-    }
-    XF86MonBrightnessDown allow-when-locked=true {
-        spawn "brightnessctl" "set" "5%-";
     }
 
     Print {
@@ -492,7 +508,7 @@ layout {
         width 2
     }
     focus-ring {
-        off
+        on
         width 2
     }
     shadow {
@@ -504,12 +520,12 @@ layout {
 }
 
 cursor {
-    xcursor-theme "Dracula-cursors"
+    xcursor-theme "volantes_cursors"
     xcursor-size 24
 }
 
 animations {
-    off
+    on
 }
 
 overview {
@@ -520,7 +536,7 @@ overview {
 }
 
 layer-rule {
-    match namespace="^awww-daemon$"
+    match namespace="^noctalia-wallpaper$"
 
     place-within-backdrop true
 }
@@ -528,7 +544,7 @@ layer-rule {
 window-rule {
     clip-to-geometry true
     draw-border-with-background false
-    geometry-corner-radius 0
+    geometry-corner-radius 6
 }
 
 window-rule {
@@ -566,10 +582,10 @@ window-rule {
 
 window-rule {
     match title="^Picture in picture$"
-    match app-id="^helium$" title="^Spotify$"
+    match app-id="^helium$" title="Spotify$"
 
     open-floating true
-    default-floating-position x=1250 y=225
+    default-floating-position x=1200 y=225
 }
 
 window-rule {
@@ -577,3 +593,5 @@ window-rule {
 
     default-floating-position x=10000 y=10000
 }
+
+include optional=true "noctalia.kdl"

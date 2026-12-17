@@ -32,8 +32,3 @@ hash = "87472b05a8c420100f6a2b9cde1e7746"
 use = "XYenon/yafg"
 rev = "1202b2c"
 hash = "b0046637f995df7323366f26973edeb3"
-
-[[flavor.deps]]
-use = "yazi-rs/flavors:dracula"
-rev = "38c08d8"
-hash = "4879c0dfb12f728c92c09e8749728f6f"
