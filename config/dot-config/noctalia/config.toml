@@ -304,7 +304,7 @@ variant = "default"
 
 [[shell.session.actions]]
 action = "command"
-command = "pkill noctalia && sleep 0.1 && noctalia-session"
+command = "pkill noctalia && sleep 0.1 && noctalia"
 enabled = true
 glyph = "noctalia"
 label = "Restart Noctalia"
