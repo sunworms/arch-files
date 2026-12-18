@@ -25,6 +25,7 @@ fisher
 flatpak
 foot-git
 fzf
+gdu
 git
 git-lfs
 gnome-keyring
@@ -66,7 +67,6 @@ mgba-qt
 mpv
 mpv-mpris
 mpvpaper
-ncdu
 neovim-git
 networkmanager
 noctalia-git
