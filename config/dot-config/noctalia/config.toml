@@ -405,7 +405,7 @@ glyph = "gender-transgender"
 [widget.media]
 album_art_only = false
 max_length = 150
-title_scroll = "on_hover"
+title_scroll = "never"
 
 [widget.mirror]
 type = "elijaharch/wl-screen-mirror:mirror"
