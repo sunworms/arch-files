@@ -3,3 +3,4 @@ warp-svc.service
 greetd.service
 btrfs-scrub@-.timer
 watt.service
+ly@tty1.service
