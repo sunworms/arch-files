@@ -30,6 +30,8 @@ git-lfs
 gnome-keyring
 gnome-themes-extra
 gpu-screen-recorder-git
+greetd
+greetd-tuigreet
 grim
 gst-libav
 gst-plugin-pipewire
@@ -57,7 +59,6 @@ linux-firmware
 linux-xanmod-edge-x64v3
 localsend
 lsd
-ly-git
 man-db
 melonds-git
 mesa

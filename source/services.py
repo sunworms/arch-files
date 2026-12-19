@@ -30,7 +30,6 @@ USER = "sunny"
 systemd_services = Path("../enabled_services.txt").read_text().splitlines()
 
 decman.systemd.enabled_units |= set(systemd_services)
-decman.files["/etc/systemd/system/getty@tty1.service"] = decman.File(content="")
 
 user_services = Path("../enabled_user_services.txt").read_text().splitlines()
 
