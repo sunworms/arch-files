@@ -96,7 +96,7 @@ enabled = false
 "Mod+Shift+Slash" = "cheatsheet-open"
 "Mod+Space" = { action = "overview-toggle", repeat = false }
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
-"Mod+Shift+P" = "dpms-off"
+"Mod+Shift+P" = { action = "dpms-off", allow_when_locked = true }
 "Ctrl+Alt+Delete" = "session-quit"
 "Mod+Q" = { action = "window-close", repeat = false }
 
