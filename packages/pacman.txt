@@ -59,6 +59,7 @@ linux-firmware
 linux-xanmod-edge-x64v3
 localsend
 lsd
+luciole-git
 man-db
 melonds-git
 mesa
