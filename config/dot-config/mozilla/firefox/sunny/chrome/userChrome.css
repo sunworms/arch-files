@@ -12,3 +12,7 @@
 :root[taskbartab] #navigator-toolbox:focus-within {
   transform: translateY(0);
 }
+
+:root[taskbartab] #statuspanel {
+  display: none !important;
+}
