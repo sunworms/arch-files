@@ -1,4 +1,3 @@
-chromium-bypass-paywalls-clean
 cloudflare-mesh-bin
 decman
 python-pywalfox
