@@ -255,7 +255,7 @@ default_floating_size_px = { width = 1000, height = 750 }
 [[window_rule]]
 match.title = "^Picture-in-Picture$"
 default_floating = true
-default_position = { x = 1100, y = 225, anchor = "top_left" }
+default_position = { x = 1000, y = 225, anchor = "top_left" }
 default_pinned = true
 
 [[window_rule]]
