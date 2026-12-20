@@ -20,6 +20,7 @@ eden-git
 efibootmgr
 fastfetch
 ffmpeg
+firefox-developer-edition
 fish
 fisher
 flatpak
@@ -39,7 +40,6 @@ gst-plugins-bad
 gst-plugins-good
 gst-plugins-ugly
 gvfs-mtp
-helium-browser-bin
 hyfetch
 hyprpicker
 imagemagick

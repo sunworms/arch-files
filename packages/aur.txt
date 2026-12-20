@@ -1,5 +1,6 @@
 chromium-bypass-paywalls-clean
 cloudflare-mesh-bin
 decman
+python-pywalfox
 proton-ge-custom-bin
 watt-bin
