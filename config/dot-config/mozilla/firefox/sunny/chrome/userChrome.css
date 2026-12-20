@@ -1,16 +1,5 @@
 :root[taskbartab] #navigator-toolbox {
-  position: fixed !important;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  transform: translateY(calc(-100% + 3px));
-  transition: transform 0.15s ease;
-}
-
-:root[taskbartab] #navigator-toolbox:hover,
-:root[taskbartab] #navigator-toolbox:focus-within {
-  transform: translateY(0);
+  display: none !important;
 }
 
 :root[taskbartab] #statuspanel {
