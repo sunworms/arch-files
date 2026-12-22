@@ -56,7 +56,7 @@ libpulse
 libva-intel-driver
 libxcrypt-compat
 linux-firmware
-linux-xanmod-edge-x64v3
+linux-mainline
 localsend
 lsd
 man-db
