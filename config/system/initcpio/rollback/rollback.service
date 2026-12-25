@@ -1,0 +1,11 @@
+[Unit]
+Description=Reset root subvolume from @base
+DefaultDependencies=no
+Requires=initrd-root-device.target
+After=initrd-root-device.target
+Before=sysroot.mount
+ConditionKernelCommandLine=!norollback
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/rollback-root

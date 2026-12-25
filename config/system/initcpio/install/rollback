@@ -1,0 +1,15 @@
+#!/bin/bash
+
+build() {
+    local bin
+    for bin in btrfs mount umount mkdir mv ls; do
+        add_binary "$bin"
+    done
+    add_file /etc/initcpio/rollback/rollback.sh /usr/bin/rollback-root 755
+    add_file /etc/initcpio/rollback/rollback.service /usr/lib/systemd/system/rollback.service 644
+    add_symlink /usr/lib/systemd/system/initrd.target.wants/rollback.service ../rollback.service
+}
+
+help() {
+    echo "Reset the btrfs @ subvolume from @base on every boot (systemd initramfs only)."
+}
