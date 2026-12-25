@@ -28,7 +28,7 @@ SYSTEM_DIRS = [
 HOME_DIRS = [
     "Documents", "Downloads", "Pictures", "Videos", "Music", "Projects", "Games", "arch-files",
     ".ssh", ".android", ".var/app",
-    ".local/share/applications", ".local/share/okular",
+    ".local/share/applications", ".local/share/okular", ".local/share/nvim",
     ".local/share/Steam", ".local/share/keyrings", ".local/share/fish", ".local/share/warp",
     ".local/share/azahar-emu", ".local/share/dolphin-emu",
     ".local/share/duckstation", ".local/share/eden", ".local/share/SameBoy",
