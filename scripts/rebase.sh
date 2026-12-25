@@ -12,6 +12,13 @@ home=@home
 bootbak=/var/tmp/boot.bak
 ok=0
 
+# arch-chroot -S hardcodes this property and has no option to override it,
+# so run a patched temporary copy. /usr/bin/arch-chroot stays untouched.
+chroot_cmd=$(mktemp)
+sed 's/ProtectControlGroupsEx=[a-z-]*/ProtectControlGroupsEx=no/' /usr/bin/arch-chroot > "$chroot_cmd"
+grep -q 'ProtectControlGroupsEx=no' "$chroot_cmd" ||
+    { echo "arch-chroot changed upstream, update the patch" >&2; rm -f "$chroot_cmd"; exit 1; }
+
 mkdir -p "$top" "$next"
 mount -o subvolid=5 LABEL=root "$top"
 
@@ -21,7 +28,7 @@ cleanup() {
         echo "failed: restoring /boot, @base is unchanged" >&2
         cp -r "$bootbak/." /boot/
     fi
-    rm -rf "$bootbak"
+    rm -rf "$bootbak" "$chroot_cmd"
     umount "$top"
 }
 trap cleanup EXIT
@@ -46,9 +53,14 @@ mount -o bind,ro / "$next/mnt/live"
 mount -o bind,ro /home "$next/mnt/live/home"
 
 if (( $# == 0 )); then
-    set -- decman --source "$repo/source/source.py"
+    set -- decman
 fi
-SYSTEMD_OFFLINE=1 LIVE_ROOT=/mnt/live arch-chroot "$next" "$@"
+SYSTEMD_OFFLINE=1 LIVE_ROOT=/mnt/live bash "$chroot_cmd" -S "$next" \
+    /bin/bash -c '
+        mount -o remount,size=6G /tmp || exit
+        df -h /tmp
+        exec "$@"
+    ' rebase-command "$@"
 
 umount -R "$next"
 [[ ! -d $top/@base.prev ]] || btrfs subvolume delete --recursive "$top/@base.prev"

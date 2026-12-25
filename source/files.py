@@ -18,10 +18,16 @@ for path in SYSTEM_SRC.rglob("*"):
         dest = Path("/etc") / relative
         decman.files[str(dest)] = File(source_file=str(path))
 
-decman.files["/boot/loader/entries/linux-mainline.conf"] = File(source_file="../config/linux-mainline.conf")
+decman.files["/boot/loader/entries/linux.conf"] = File(source_file="../config/linux.conf")
+
+decman.directories["/usr/local/bin"] = Directory(
+    source_directory="../scripts/system/bin",
+    bin_files=False,
+    permissions=0o755,
+)
 
 decman.directories[f"{HOME}/.local/bin"] = Directory(
-    source_directory="../scripts/bin",
+    source_directory="../scripts/local/bin",
     bin_files=False,
     owner=USER,
     permissions=0o775,

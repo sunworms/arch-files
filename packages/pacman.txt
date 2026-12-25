@@ -1,6 +1,7 @@
 7zip
 adw-gtk-theme
 android-tools
+arch-install-scripts
 azahar-git
 base
 base-devel
@@ -55,8 +56,8 @@ libayatana-appindicator
 libpulse
 libva-intel-driver
 libxcrypt-compat
+linux
 linux-firmware
-linux-mainline
 localsend
 lsd
 man-db

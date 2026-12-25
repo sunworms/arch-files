@@ -1,0 +1,6 @@
+#!/usr/bin/bash
+# Add --keep-unit right after the working directory, wherever it is:
+# options such as -C/-c may come before it.
+OPTIND=1
+while getopts 'hC:M:c:f:s' _; do :; done
+exec /usr/bin/arch-nspawn "${@:1:OPTIND}" --keep-unit "${@:OPTIND+1}"
