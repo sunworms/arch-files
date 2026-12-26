@@ -62,8 +62,10 @@ mount --bind "$repo" "$next$repo"
 mount -o bind,ro / "$next/mnt/live"
 mount -o bind,ro /home "$next/mnt/live/home"
 
-SYSTEMD_OFFLINE=1 LIVE_ROOT=/mnt/live bash "$chroot_cmd" -S "$next" \
-    /bin/bash -c '
+# -S runs the command as a systemd service, which doesn't inherit our environment,
+# so set the variables inside it.
+bash "$chroot_cmd" -S "$next" \
+    /usr/bin/env SYSTEMD_OFFLINE=1 LIVE_ROOT=/mnt/live /bin/bash -c '
         mount -o remount,size=6G /tmp || exit
         df -h /tmp
         exec "$@"
