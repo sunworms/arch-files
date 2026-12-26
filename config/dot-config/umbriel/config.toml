@@ -278,9 +278,8 @@ default_floating = false
 default_fullscreen = true
 
 [[window_rule]]
-match.title = ".+?is sharing a window.$"
-default_floating = true
-default_position = { x = 10000, y = 10000, anchor = "top_left" }
+match.title = [".+?is sharing a window.$", ".+?is sharing your screen.$"]
+default_scratchpad = "default"
 
 [[window_rule]]
 match.app_id = ["^dev.noctalia.Noctalia$", "^dev.noctalia.UmbrielSharePicker$"]
