@@ -1,9 +1,19 @@
 #!/usr/bin/env bash
 # Apply changes to a copy of @base; it becomes the system on the next boot.
 #   sudo scripts/rebase.sh                 run decman (upgrade + your config)
+#   sudo scripts/rebase.sh --only files    same, passing flags to decman
 #   sudo scripts/rebase.sh passwd sunny    run any other command in the new base
 set -euo pipefail
 [[ $EUID -eq 0 ]] || { echo "run with sudo" >&2; exit 1; }
+
+# Bare flags (--only files, --skip aur, ...) are decman flags.
+if (( $# == 0 )) || [[ $1 == -* ]]; then
+    set -- decman "$@"
+fi
+# A dry run changes nothing, so don't build (and rotate) a new base for it.
+if [[ $1 == decman && " $* " =~ \ --(dry-run|print)\  ]]; then
+    exec "$@"
+fi
 
 repo=$(cd "$(dirname "$0")/.." && pwd)
 top=/run/btrfs-top
@@ -52,9 +62,6 @@ mount --bind "$repo" "$next$repo"
 mount -o bind,ro / "$next/mnt/live"
 mount -o bind,ro /home "$next/mnt/live/home"
 
-if (( $# == 0 )); then
-    set -- decman
-fi
 SYSTEMD_OFFLINE=1 LIVE_ROOT=/mnt/live bash "$chroot_cmd" -S "$next" \
     /bin/bash -c '
         mount -o remount,size=6G /tmp || exit

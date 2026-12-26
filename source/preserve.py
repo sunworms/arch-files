@@ -77,7 +77,7 @@ def prepare(path):
 
 
 for path in paths:
-    if "--dry-run" not in sys.argv:
+    if not {"--dry-run", "--print"} & set(sys.argv):
         prepare(path)
     unit = subprocess.run(
         ["systemd-escape", "--path", "--suffix=mount", path],

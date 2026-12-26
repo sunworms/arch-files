@@ -10,9 +10,13 @@ Every boot, `/` and `/home` are recreated from the `@base` and `@home-base` subv
 | --- | --- |
 | `sudo scripts/switch.sh` | Apply the config to a new base **and** the running system |
 | `sudo scripts/rebase.sh` | Apply to a new base only; takes effect on reboot |
+| `sudo scripts/switch.sh <flags>` | Same, passing flags to decman (also works with `rebase.sh`) |
 | `sudo scripts/switch.sh <command>` | Run any command in both |
 | `sudo scripts/rebase.sh <command>` | Run any command in the new base only |
 
+- Partial runs: `--only files` (dotfiles and `/etc`, no upgrade), `--only pacman` or `--only aur` (packages, no file changes). Add `systemd` when the change involves a service or a new persisted directory, e.g. `--only files systemd`.
+- `--only pacman` and `--only aur` still upgrade the packages of that kind.
+- `--dry-run` only runs on the live system.
 - Commands given to `switch.sh` run twice, so interactive ones prompt twice.
 - Use `rebase.sh` for big upgrades, so the running session isn't changed under you. Kernel updates need a reboot either way.
 - For pipes, use `bash -c 'set -euo pipefail; ...'`, or a failure can still be committed to the base.
