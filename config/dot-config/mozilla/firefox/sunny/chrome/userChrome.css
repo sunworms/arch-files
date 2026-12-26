@@ -1,0 +1,7 @@
+:root[taskbartab] #navigator-toolbox {
+  display: none !important;
+}
+
+:root[taskbartab] #statuspanel {
+  display: none !important;
+}
