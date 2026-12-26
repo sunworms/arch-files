@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=WhatsApp
+Comment=Simple. Secure. Reliable messaging
+Exec=helium-browser --app=https://web.whatsapp.com
+Icon=/home/sunny/.local/share/icons/whatsapp.png
+Categories=Network;InstantMessaging;
+Terminal=false
+StartupWMClass=chrome-web.whatsapp.com__-Default
