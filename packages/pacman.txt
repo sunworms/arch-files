@@ -82,6 +82,7 @@ pipewire-alsa
 pipewire-jack
 pipewire-pulse
 poppler
+proton-cachyos-slr
 qbittorrent-git
 qt5-wayland
 qt5ct
