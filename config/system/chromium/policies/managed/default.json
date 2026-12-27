@@ -7,6 +7,7 @@
     "jplgfhpmjnbigmhklmmbgecoobifkmpa",
     "clngdbkpkpeebahjckkjfobafhncgmne",
     "cdlpdijcfdakinnkfnjameloeecdddoc",
+    "epkdlldhcmnocebilkigemdbpkkdaaii",
     "ngbmbjfopjhdhhompoijmkjldoilhcgn"
   ],
   "ExtensionSettings": {
@@ -19,6 +20,10 @@
     "cdlpdijcfdakinnkfnjameloeecdddoc": {
       "installation_mode": "normal_installed",
       "update_url": "https://github.com/sunworms/helium-extensions/releases/download/crx/updates-equicord.xml"
+    },
+    "epkdlldhcmnocebilkigemdbpkkdaaii": {
+      "installation_mode": "normal_installed",
+      "update_url": "https://github.com/sunworms/helium-extensions/releases/download/crx/updates-bpc.xml"
     },
     "ngbmbjfopjhdhhompoijmkjldoilhcgn": {
       "installation_mode": "normal_installed",
