@@ -26,7 +26,7 @@ SYSTEM_DIRS = [
 # Anything in $HOME not listed here (or written by decman) is gone after a reboot.
 # Don't list a directory and also one of its children.
 HOME_DIRS = [
-    "Documents", "Downloads", "Pictures", "Videos", "Music", "Projects", "Games", "arch-files",
+    "Desktop", "Documents", "Downloads", "Pictures", "Videos", "Music", "Projects", "Games", "arch-files",
     ".ssh", ".android", ".var/app",
     ".local/share/applications", ".local/share/zathura", ".local/share/nvim",
     ".local/share/Steam", ".local/share/keyrings", ".local/share/fish", ".local/share/warp",
