@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Steam (Gamescope)
+Comment=Launch Steam inside a Gamescope session
+Exec=gamescope -w 1440 -h 900 -W 2880 -H 1800 -r 60 -F fsr -f -- steam
+Icon=steam
+Terminal=false
+Type=Application
+Categories=Game;
+StartupNotify=true
