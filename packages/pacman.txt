@@ -104,8 +104,7 @@ tesseract-data-eng
 terminus-font
 tinymist
 tree-sitter-cli
-ttc-iosevka-ss05
-ttf-nerd-fonts-symbols-mono
+ttf-d2coding-nerd
 typst
 typstyle
 umbriel-git
