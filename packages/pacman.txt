@@ -16,7 +16,6 @@ dnsmasq
 dolphin-emu-git
 dragon-drop-git
 duckstation-gpl
-ebook-tools
 eden-git
 efibootmgr
 fastfetch
@@ -74,7 +73,6 @@ noctalia-git
 noto-fonts
 noto-fonts-cjk
 noto-fonts-emoji
-okular
 otf-latin-modern
 pcsx2-git
 pipewire
@@ -131,4 +129,9 @@ xorg-xhost
 xorg-xinit
 yay
 yazi
+zathura
+zathura-cb
+zathura-djvu
+zathura-pdf-mupdf
+zathura-ps
 zbar

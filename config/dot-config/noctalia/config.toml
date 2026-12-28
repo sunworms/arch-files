@@ -358,7 +358,7 @@ source = "wallpaper"
 wallpaper_scheme = "faithful"
 
 [theme.templates]
-builtin_ids = ["foot", "gtk3", "gtk4", "kcolorscheme", "qt", "umbriel"]
+builtin_ids = ["foot", "gtk3", "gtk4", "qt", "umbriel"]
 community_ids = ["yazi", "lazygit", "bat", "lsd", "fzf"]
 
 [theme.templates.user.variables]
@@ -370,6 +370,31 @@ post_hook = "chmod +x ~/.config/foot/variables.fish && ~/.local/bin/reload-foot"
 input_path = "~/.config/noctalia/templates/vim-colors.vim"
 output_path = "~/.cache/noctalia/colors.vim"
 post_hook = '''pkill -SIGUSR1 nvim; for s in $(vim --serverlist 2>/dev/null); do vim --servername "$s" --remote-send '<C-\><C-N>:source ~/.cache/noctalia/colors.vim<CR>'; done'''
+
+[theme.templates.user.zathura]
+input_path = "~/.config/noctalia/templates/zathurarc"
+output_path = "~/.config/zathura/zathurarc"
+post_hook = '''
+#!/usr/bin/env bash
+set -euo pipefail
+
+zathura_instances=$(dbus-send --session \
+    --dest=org.freedesktop.DBus \
+    --type=method_call \
+    --print-reply \
+    /org/freedesktop/DBus \
+    org.freedesktop.DBus.ListNames |
+    grep -o 'org.pwmt.zathura.PID-[0-9]*' || true)
+
+for id in $zathura_instances; do
+    dbus-send --session \
+        --dest="$id" \
+        --type=method_call \
+        /org/pwmt/zathura \
+        org.pwmt.zathura.ExecuteCommand \
+        string:"source"
+done
+'''
 
 [wallpaper]
 directory = "/home/sunny/Pictures/walls"
