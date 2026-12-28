@@ -1,4 +1,3 @@
 cloudflare-mesh-bin
-decman
 python-pywalfox
 watt-bin

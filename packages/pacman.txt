@@ -12,6 +12,7 @@ btrfs-progs
 chaotic-keyring
 chaotic-mirrorlist
 curl
+decman
 dnsmasq
 dolphin-emu-git
 dragon-drop-git
