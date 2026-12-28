@@ -26,6 +26,7 @@ fisher
 flatpak
 foot-git
 fzf
+gamescope-git
 git
 git-lfs
 gnome-keyring
