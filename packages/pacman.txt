@@ -130,9 +130,9 @@ xorg-xhost
 xorg-xinit
 yay
 yazi
-zathura
-zathura-cb
-zathura-djvu
-zathura-pdf-mupdf
-zathura-ps
+zathura-git
+zathura-cb-git
+zathura-djvu-git
+zathura-pdf-mupdf-git
+zathura-ps-git
 zbar
