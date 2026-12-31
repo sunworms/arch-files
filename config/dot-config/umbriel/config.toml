@@ -6,7 +6,8 @@ files = ["noctalia.toml"]
 
 [general]
 autostart = [
-  "noctalia"
+  "noctalia",
+  "/home/sunny/.local/bin/chrome-wfs"
 ]
 show_cheatsheet = false
 focus_on_activate = true

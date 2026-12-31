@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+import json, subprocess
+
+sub = subprocess.Popen(["umbriel", "subscribe", "windows"], stdout=subprocess.PIPE, text=True)
+done = None
+
+for line in sub.stdout:
+    wins = json.loads(line)["data"]
+    if done is None:  # leave windows that are already open alone
+        done = {w["id"] for w in wins}
+        continue
+    for w in wins:
+        if w["id"] in done or not w["app_id"].startswith("chrome-"):
+            continue
+        if w["windowed_fullscreen"]:
+            done.add(w["id"])
+        elif w["focused"]:  # the action only works on the focused window
+            subprocess.run(["umbriel", "msg", "window-toggle-windowed-fullscreen"])
+            done.add(w["id"])
