@@ -29,6 +29,14 @@
         "Value": false,
         "Status": "locked"
       },
+      "widget.gtk.libadwaita-colors.enabled": {
+        "Value": false,
+        "Status": "locked"
+      },
+      "widget.gtk.native-context-menus": {
+        "Value": true,
+        "Status": "locked"
+      },
       "browser.ml.enable": {
         "Value": false,
         "Status": "locked"
