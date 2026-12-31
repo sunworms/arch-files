@@ -8,8 +8,7 @@
     "clngdbkpkpeebahjckkjfobafhncgmne",
     "fnldlbelapgpfoonbckjjgcfopfakolp",
     "cdlpdijcfdakinnkfnjameloeecdddoc",
-    "epkdlldhcmnocebilkigemdbpkkdaaii",
-    "ngbmbjfopjhdhhompoijmkjldoilhcgn"
+    "epkdlldhcmnocebilkigemdbpkkdaaii"
   ],
   "ExtensionSettings": {
     "lodcanccmfbpjjpnngindkkmiehimile": {
@@ -25,10 +24,6 @@
     "epkdlldhcmnocebilkigemdbpkkdaaii": {
       "installation_mode": "normal_installed",
       "update_url": "https://github.com/sunworms/helium-extensions/releases/download/crx/updates-bpc.xml"
-    },
-    "ngbmbjfopjhdhhompoijmkjldoilhcgn": {
-      "installation_mode": "normal_installed",
-      "update_url": "https://github.com/sunworms/helium-extensions/releases/download/crx/updates-remove-preview.xml"
     }
   },
   "ManagedBookmarks": [
@@ -78,6 +73,38 @@
         }
       ],
       "name": "Development"
+    }
+  ],
+  "WebAppInstallForceList": [
+    {
+      "create_desktop_shortcut": true,
+      "custom_name": "Discord",
+      "default_launch_container": "window",
+      "url": "https://discord.com/app"
+    },
+    {
+      "create_desktop_shortcut": true,
+      "custom_name": "Spotify",
+      "default_launch_container": "window",
+      "url": "https://open.spotify.com/"
+    },
+    {
+      "create_desktop_shortcut": true,
+      "custom_name": "WhatsApp",
+      "default_launch_container": "window",
+      "url": "https://web.whatsapp.com/"
+    },
+    {
+      "create_desktop_shortcut": true,
+      "custom_name": "Sable",
+      "default_launch_container": "window",
+      "url": "https://dev.sable.moe/"
+    },
+    {
+      "create_desktop_shortcut": true,
+      "custom_name": "YT Music",
+      "default_launch_container": "window",
+      "url": "https://music.youtube.com/"
     }
   ]
 }
