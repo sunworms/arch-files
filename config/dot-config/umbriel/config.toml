@@ -173,7 +173,7 @@ enabled = false
 "Mod+F" = "window-toggle-maximize"
 "Mod+M" = "window-toggle-maximize-to-edges"
 "Mod+Shift+F" = "window-toggle-fullscreen"
-"Mod+Ctrl+Shift+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }
+"Mod+Alt+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }
 "Mod+C" = "column-center"
 "Mod+Alt+V" = "window-toggle-floating"
 
