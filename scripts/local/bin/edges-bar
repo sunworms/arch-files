@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Hide the noctalia bar while the focused window is a marked maximize-to-edges one.
+
+SIGUSR1 toggles the mark on the focused window.
+"""
+import json, signal, subprocess
+
+marked = set()   # windows that should have no bar
+was_edges = {}   # window id -> maximized_to_edges in the last snapshot
+workspaces = []
+hidden = {}      # output -> last state sent to noctalia
+
+
+def update():
+    for ws in workspaces:
+        if not ws["active"] or not ws["output"]:
+            continue
+        win = ws["focused_window"]
+        hide = win in marked and was_edges.get(win, False)
+        if hidden.get(ws["output"], False) != hide:
+            cmd = "bar-hide" if hide else "bar-show"
+            r = subprocess.run(["noctalia", "msg", cmd, "default", ws["output"]])
+            if r.returncode == 0:
+                hidden[ws["output"]] = hide
+
+
+def toggle(*_):
+    r = subprocess.run(["umbriel", "focused-window", "--json"], capture_output=True, text=True)
+    if r.returncode != 0:
+        return
+    win = json.loads(r.stdout)
+    wid, edges = win["id"], win["maximized_to_edges"]
+    if wid in marked and edges:
+        marked.discard(wid)
+        flip = True
+    else:
+        marked.add(wid)
+        flip = not edges  # already to edges (Mod+M): only hide the bar
+    if flip:
+        subprocess.run(["umbriel", "msg", "window-toggle-maximize-to-edges"])
+    else:
+        was_edges[wid] = True
+        update()
+
+
+signal.signal(signal.SIGUSR1, toggle)
+sub = subprocess.Popen(["umbriel", "subscribe", "windows,workspaces"], stdout=subprocess.PIPE, text=True)
+
+for line in sub.stdout:
+    msg = json.loads(line)
+    if msg["event"] == "workspaces":
+        workspaces = msg["data"]
+    else:
+        now = {w["id"]: w["maximized_to_edges"] for w in msg["data"]}
+        # forget windows that were closed or taken off the edges
+        marked -= {i for i in marked if i not in now or (was_edges.get(i) and not now[i])}
+        was_edges = now
+    update()

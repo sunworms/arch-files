@@ -7,7 +7,8 @@ files = ["noctalia.toml"]
 [general]
 autostart = [
   "noctalia",
-  "/home/sunny/.local/bin/chrome-wfs"
+  "/home/sunny/.local/bin/chrome-wfs",
+  "/home/sunny/.local/bin/edges-bar"
 ]
 show_cheatsheet = false
 focus_on_activate = true
@@ -172,7 +173,7 @@ enabled = false
 "Mod+Shift+Equal" = "window-modify-secondary-extent +0.05"
 "Mod+F" = "window-toggle-maximize"
 "Mod+M" = "window-toggle-maximize-to-edges"
-"Mod+Shift+M" = { action = "spawn noctalia msg bar-toggle && umbriel msg window-toggle-maximize-to-edges", repeat = false }
+"Mod+Shift+M" = { action = 'spawn pkill -USR1 -f "python3 .*/edges-bar$"', repeat = false }
 "Mod+Shift+F" = "window-toggle-fullscreen"
 "Mod+Alt+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }
 "Mod+C" = "column-center"
