@@ -8,9 +8,9 @@ enable_overdrive = true
 order = ["default"]
 
 [bar.default]
-background_opacity = 1.0
+background_opacity = 0.9
 capsule = true
-capsule_opacity = 1.0
+capsule_opacity = 0.8
 capsule_radius = 6.0
 center = ["clock"]
 end = ["tray", "group:net", "group:sysmon", "group:osd"]
@@ -78,7 +78,7 @@ type = "google"
 
 [dock]
 auto_hide = true
-background_opacity = 1.0
+background_opacity = 0.9
 enabled = false
 position = "top"
 
@@ -140,7 +140,7 @@ type = "login_box"
 
 [lockscreen_widgets.widget.login-box.settings]
 background_color = "surface_container"
-background_opacity = 1.0
+background_opacity = 0.9
 background_radius = 12.0
 center_password_text = false
 input_opacity = 1.0
@@ -266,11 +266,11 @@ forecast_days = 2
 show_forecast = true
 
 [notification]
-background_opacity = 1.0
+background_opacity = 0.9
 scale = 1.0
 
 [osd]
-background_opacity = 1.0
+background_opacity = 0.9
 scale = 1.0
 
 [plugin_settings."alexander/screen-toolkit"]

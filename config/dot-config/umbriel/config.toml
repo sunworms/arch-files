@@ -44,7 +44,7 @@ corner_radius = 6
 mode = "off"
 
 [appearance.blur]
-enabled = false
+enabled = true
 optimized = true
 passes = 3
 radius = 3
@@ -249,8 +249,15 @@ match.title = ".*Files?"
 default_floating = true
 
 [[window_rule]]
+match.app_id = ["^foot$", "^org.pwmt.zathura$"]
+blur = true
+blur_client_requests = false
+
+[[window_rule]]
 match.app_id = ["^xdg_filechooser$"]
 default_floating = true
+blur = true
+blur_client_requests = false
 default_floating_size_px = { width = 1000, height = 750 }
 
 [[window_rule]]
