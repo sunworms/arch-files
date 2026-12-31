@@ -30,7 +30,7 @@ HOME_DIRS = [
     ".ssh", ".android", ".var/app",
     ".local/share/applications", ".local/share/zathura", ".local/share/nvim",
     ".local/share/Steam", ".local/share/keyrings", ".local/share/fish", ".local/share/warp",
-    ".local/share/azahar-emu", ".local/share/dolphin-emu",
+    ".local/share/icons", ".local/share/azahar-emu", ".local/share/dolphin-emu",
     ".local/share/duckstation", ".local/share/eden", ".local/share/SameBoy",
     ".local/state/noctalia", ".local/state/wireplumber", ".local/state/lazygit",
     ".config/fish", ".config/dconf", ".config/rclone", ".config/nvim",
