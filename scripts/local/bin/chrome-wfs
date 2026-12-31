@@ -10,7 +10,7 @@ for line in sub.stdout:
         done = {w["id"] for w in wins}
         continue
     for w in wins:
-        if w["id"] in done or not w["app_id"].startswith("chrome-"):
+        if w["id"] in done or not w["app_id"].startswith("firefox-developer-edition.webapp-"):
             continue
         if w["windowed_fullscreen"]:
             done.add(w["id"])
