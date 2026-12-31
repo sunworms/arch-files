@@ -69,3 +69,40 @@
   --tab-group-line-toolbar-border-distance: 0px !important;
   --urlbar-background-overhang-open: 0px !important;
 }
+
+/* 1. Auto-hide the entire top toolbox as an overlay */
+#navigator-toolbox {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1000 !important;
+  
+  /* Ensure an opaque background so page text doesn't bleed through */
+  background-color: var(--lwt-accent-color, var(--toolbox-bgcolor)) !important;
+  
+  /* Leave a small invisible hover zone at the top edge (92% hidden) */
+  opacity: 0 !important;
+  transform: translateY(-92%) !important;
+  transition: transform 0.15s ease-out, opacity 0.15s ease-out !important;
+}
+
+/* 2. Reveal on hover, keyboard focus (Ctrl+L), or open popup menus */
+#navigator-toolbox:hover,
+#navigator-toolbox:focus-within,
+#navigator-toolbox[has-popup] {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* 3. Prevent the trigger zone from blocking clicks on page elements near the top */
+#navigator-toolbox:not(:hover):not(:focus-within) {
+  pointer-events: auto !important;
+}
+
+/* 4. Do not interfere with native F11 fullscreen mode */
+:root[inFullscreen] #navigator-toolbox {
+  position: relative !important;
+  transform: none !important;
+  opacity: 1 !important;
+}
