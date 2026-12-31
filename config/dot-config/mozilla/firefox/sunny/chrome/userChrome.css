@@ -1,7 +1,71 @@
+/*Hide top bar and url status in taskbar tabs*/
 :root[taskbartab] #navigator-toolbox {
   display: none !important;
 }
 
 :root[taskbartab] #statuspanel {
   display: none !important;
+}
+
+:root {
+  /* Core design system radius tokens */
+  --border-radius-xsmall: 6px !important;
+  --border-radius-small: 6px !important;
+  --border-radius-medium: 6px !important;
+  --border-radius-large: 6px !important;
+  --border-radius-xlarge: 6px !important;
+  --border-radius-circle: 6px !important;
+
+  /* Tabs, buttons, and toolbars */
+  --tab-border-radius: 6px !important;
+  --button-border-radius: 6px !important;
+  --toolbarbutton-border-radius: 6px !important;
+  --input-text-border-radius: 6px !important;
+
+  /* Menus and popups */
+  --arrowpanel-border-radius: 6px !important;
+  --panel-border-radius: 6px !important;
+  --panel-menuitem-border-radius: 6px !important;
+  --menuitem-border-radius: 6px !important;
+  --popup-border-radius: 6px !important;
+  --chrome-block-radius: 6px !important;
+}
+
+/* Address bar and search bar (scoped variables) */
+#urlbar,
+.urlbar,
+#searchbar {
+  --urlbar-border-radius: 6px !important;
+  --urlbar-background-border-radius: 6px !important;
+  --urlbar-inner-border-radius: 6px !important;
+  --urlbarview-row-border-radius: 6px !important;
+  --urlbar-icon-border-radius: 6px !important;
+}
+
+#urlbar-background,
+.urlbar-input-container,
+.urlbarView-button {
+  border-radius: 6px !important;
+}
+
+/* Horizontal and vertical tabs */
+.tab-background,
+.tab-stack,
+.tab-content,
+.tabbrowser-tab {
+  border-radius: 6px !important;
+}
+
+/* Flatten the rounded webpage viewport frame */
+#tabbrowser-tabpanels .browserContainer,
+#tabbrowser-tabpanels .split-view-panel {
+  border-radius: 6px !important;
+}
+
+/*Remove floating tab gaps*/
+:root {
+  --tab-margin-block: 0px !important;
+  --tab-min-height: 32px !important;
+  --tab-group-line-toolbar-border-distance: 0px !important;
+  --urlbar-background-overhang-open: 0px !important;
 }

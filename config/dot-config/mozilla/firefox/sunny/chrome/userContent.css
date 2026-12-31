@@ -1,0 +1,57 @@
+/* Global design tokens for internal about: pages */
+@-moz-document url-prefix("about:") {
+  :root {
+    --border-radius-xsmall: 6px !important;
+    --border-radius-small: 6px !important;
+    --border-radius-medium: 6px !important;
+    --border-radius-large: 6px !important;
+    --border-radius-xlarge: 6px !important;
+    --border-radius-circle: 6px !important;
+
+    --button-border-radius: 6px !important;
+    --input-text-border-radius: 6px !important;
+    --card-border-radius: 6px !important;
+  }
+
+  /* Buttons, inputs, search boxes, and tables (about:config, about:preferences, about:addons) */
+  button,
+  input,
+  select,
+  textarea,
+  search-textbox,
+  .card,
+  .dialogBox,
+  .toggle-button,
+  #prefs {
+    border-radius: 6px !important;
+  }
+}
+
+/* Specific overrides for New Tab and Home pages */
+@-moz-document url("about:newtab"), url("about:home") {
+  /* Pill-shaped web search bar & handoff button */
+  .search-wrapper .search-handoff-button,
+  .search-wrapper input,
+  .search-inner-wrapper {
+    border-radius: 6px !important;
+  }
+
+  /* Top sites / shortcut tiles and favicons */
+  .top-site-outer .tile,
+  .top-site-outer .top-site-icon,
+  .top-site-outer .context-menu-button,
+  .top-site-outer::before {
+    border-radius: 6px !important;
+  }
+
+  /* Pocket / Recommended story cards & weather widget */
+  .ds-card,
+  .ds-card-grid .ds-card,
+  .card-outer,
+  .card-preview-image-outer,
+  .weatherCard,
+  .customize-menu {
+    border-radius: 6px !important;
+  }
+}
+
