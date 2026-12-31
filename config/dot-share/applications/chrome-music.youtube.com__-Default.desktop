@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=YT Music
+Comment=Listen to music on YouTube
+Exec=helium-browser --app=https://music.youtube.com
+Icon=/home/sunny/.local/share/icons/ytmusic.png
+Categories=Network;InstantMessaging;
+Terminal=false
+StartupWMClass=chrome-music.youtube.com__-Default
