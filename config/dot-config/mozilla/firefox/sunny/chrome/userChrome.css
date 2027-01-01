@@ -125,9 +125,9 @@
 
 /* Keep the tab sidebar below the top bar whenever the bar is showing */
 :root {
-  --uc-topbar-height: 44px;               /* URL bar only */
+  --uc-topbar-height: 40px;               /* URL bar only */
 }
-:root:has(#PersonalToolbar:not([collapsed="true"])) {
+:root:has(#PersonalToolbar:is([collapsed="false"], :not([collapsed]))) {
   --uc-topbar-height: 74px;               /* URL bar + bookmarks bar */
 }
 
