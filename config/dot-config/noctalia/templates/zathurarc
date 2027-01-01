@@ -62,3 +62,6 @@ map [normal]     H adjust_window best-fit
 map [normal]     W adjust_window width
 map [fullscreen] H adjust_window best-fit
 map [fullscreen] W adjust_window width
+
+map [normal]     <A-r> recolor
+map [fullscreen] <A-r> recolor
