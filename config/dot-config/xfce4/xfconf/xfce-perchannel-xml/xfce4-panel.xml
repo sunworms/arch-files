@@ -14,12 +14,10 @@
         <value type="int" value="5" />
         <value type="int" value="6" />
         <value type="int" value="7" />
-        <value type="int" value="20" />
         <value type="int" value="21" />
         <value type="int" value="11" />
         <value type="int" value="9" />
         <value type="int" value="8" />
-        <value type="int" value="10" />
       </property>
       <property name="position" type="string" value="p=6;x=0;y=0" />
       <property name="position-locked" type="bool" value="true" />
@@ -27,13 +25,11 @@
     </property>
   </property>
   <property name="plugins" type="empty">
-    <property name="plugin-10" type="string" value="actions" />
     <property name="plugin-11" type="string" value="power-manager-plugin" />
     <property name="plugin-2" type="string" value="tasklist">
       <property name="grouping" type="uint" value="1" />
       <property name="show-labels" type="bool" value="false" />
     </property>
-    <property name="plugin-20" type="string" value="notification-plugin" />
     <property name="plugin-21" type="string" value="pulseaudio">
       <property name="enable-keyboard-shortcuts" type="bool" value="true" />
       <property name="mixer-command" type="string" value="pwvucontrol" />
