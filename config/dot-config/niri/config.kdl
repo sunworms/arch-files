@@ -244,6 +244,9 @@ binds {
     Mod+Shift+F {
         fullscreen-window
     }
+    Mod+Alt+F {
+        toggle-windowed-fullscreen
+    }
     Mod+C {
         center-column
     }
@@ -464,7 +467,7 @@ recent-windows {
 
 layout {
     background-color "transparent"
-    gaps 0
+    gaps 5
     center-focused-column "never"
     default-column-width {
         proportion 1.000000
@@ -475,10 +478,10 @@ layout {
         proportion 1.000000
     }
     struts {
-        top 15
-        bottom 15
-        left 15
-        right 15
+        top 10
+        bottom 10
+        left 10
+        right 10
     }
     border {
         off
@@ -488,7 +491,7 @@ layout {
         width 2
     }
     shadow {
-        on
+        off
         offset x=0 y=5
         softness 20
         spread 5
