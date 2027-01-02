@@ -34,8 +34,8 @@ HOME_DIRS = [
     ".local/share/duckstation", ".local/share/eden", ".local/share/SameBoy",
     ".local/state/wireplumber", ".local/state/lazygit",
     ".config/fish", ".config/dconf", ".config/rclone", ".config/copyq", ".local/share/copyq", ".cache/awww", ".config/nvim",
-    ".config/mozilla", ".config/yazi/plugins", ".config/PCSX2", ".config/dolphin-emu", ".config/ppsspp",
-    ".config/melonDS", ".config/mgba", ".config/eden", ".config/azahar-emu", ".config/qBittorrent",
+    ".config/mozilla", ".config/yazi/plugins", ".config/yazi/flavors", ".config/PCSX2", ".config/dolphin-emu",
+    ".config/ppsspp", ".config/melonDS", ".config/mgba", ".config/eden", ".config/azahar-emu", ".config/qBittorrent",
 ]
 
 repo = str(Path("..").resolve())  # decman runs from source/
