@@ -123,7 +123,6 @@ unrar
 unzip
 upower
 uv
-volantes-cursors
 vulkan-intel
 wayvnc
 websocat
