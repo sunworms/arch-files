@@ -37,3 +37,7 @@ decman.symlinks["/usr/bin/xdg-terminal-exec"] = "/usr/bin/foot"
 decman.symlinks[f"{HOME}/.face"] = str(Path("../face").resolve())
 decman.symlinks[f"{HOME}/.arch.svg"] = str(Path("../pfps/arch.svg").resolve())
 decman.symlinks[f"{CONFIG}/yazi/package.toml"] = str(Path("../config/symlinks/yazi-package.toml").resolve())
+
+decman.symlinks[f"{CONFIG}/gtk-4.0/assets"] = "/usr/share/themes/Dracula/gtk-4.0/assets"
+decman.symlinks[f"{CONFIG}/gtk-4.0/gtk.css"] = "/usr/share/themes/Dracula/gtk-4.0/gtk.css"
+decman.symlinks[f"{CONFIG}/gtk-4.0/gtk-dark.css"] = "/usr/share/themes/Dracula/gtk-4.0/gtk-dark.css"
