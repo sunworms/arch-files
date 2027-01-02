@@ -551,7 +551,7 @@ window-rule {
     match app-id="^Emacs$"
 
     background-effect {
-        blur true
+        blur false
         xray true
     }
 }
@@ -573,7 +573,7 @@ window-rule {
         fixed 750
     }
     background-effect {
-        blur true
+        blur false
         xray true
     }
 }
