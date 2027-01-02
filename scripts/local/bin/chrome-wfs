@@ -1,19 +1,23 @@
 #!/usr/bin/env python3
 import json, subprocess
 
-sub = subprocess.Popen(["umbriel", "subscribe", "windows"], stdout=subprocess.PIPE, text=True)
+sub = subprocess.Popen(["niri", "msg", "--json", "event-stream"], stdout=subprocess.PIPE, text=True)
 done = None
 
 for line in sub.stdout:
-    wins = json.loads(line)["data"]
+    [(event, data)] = json.loads(line).items()
+    if event == "WindowsChanged":
+        wins = data["windows"]
+    elif event == "WindowOpenedOrChanged":
+        wins = [data["window"]]
+    else:
+        continue
     if done is None:  # leave windows that are already open alone
         done = {w["id"] for w in wins}
         continue
     for w in wins:
-        if w["id"] in done or not w["app_id"].startswith("firefox-developer-edition.webapp-"):
+        app_id = w["app_id"] or ""
+        if w["id"] in done or not app_id.startswith("firefox-developer-edition.webapp-"):
             continue
-        if w["windowed_fullscreen"]:
-            done.add(w["id"])
-        elif w["focused"]:  # the action only works on the focused window
-            subprocess.run(["umbriel", "msg", "window-toggle-windowed-fullscreen"])
-            done.add(w["id"])
+        subprocess.run(["niri", "msg", "action", "toggle-windowed-fullscreen", "--id", str(w["id"])])
+        done.add(w["id"])

@@ -1,58 +1,114 @@
 #!/usr/bin/env python3
-"""Hide the noctalia bar while the focused window is a marked maximize-to-edges one.
+"""Hide the Xfce panel while the focused window is a marked maximize-to-edges one.
 
 SIGUSR1 toggles the mark on the focused window.
+
+niri's IPC has no "maximized to edges" flag, so it is read from the geometry: a
+tiled window as wide as its output. This assumes a top or bottom panel and non-zero
+struts or gaps (otherwise a maximized column is full width too).
 """
 import json, signal, subprocess
 
-marked = set()   # windows that should have no bar
-was_edges = {}   # window id -> maximized_to_edges in the last snapshot
-workspaces = []
-hidden = {}      # output -> last state sent to noctalia
+windows = {}     # id -> window
+workspaces = {}  # id -> workspace
+widths = {}      # output name -> logical width
+marked = set()   # windows that should have no panel
+was_edges = {}   # window id -> to edges after the last event
+hidden = None    # last state sent to the panel
+
+
+def query(what):
+    r = subprocess.run(["niri", "msg", "--json", what], capture_output=True, text=True)
+    return json.loads(r.stdout) if r.returncode == 0 else None
+
+
+def refresh_outputs():
+    outputs = query("outputs")
+    if outputs is not None:
+        widths.clear()
+        widths.update({n: o["logical"]["width"] for n, o in outputs.items() if o["logical"]})
+
+
+def is_edges(win):
+    ws = workspaces.get(win["workspace_id"])
+    if win["is_floating"] or not ws or ws["output"] not in widths:
+        return False
+    # 1px of slack for rounding under fractional scaling
+    return win["layout"]["tile_size"][0] >= widths[ws["output"]] - 1
 
 
 def update():
-    for ws in workspaces:
-        if not ws["active"] or not ws["output"]:
-            continue
-        win = ws["focused_window"]
-        hide = win in marked and was_edges.get(win, False)
-        if hidden.get(ws["output"], False) != hide:
-            cmd = "bar-hide" if hide else "bar-show"
-            r = subprocess.run(["noctalia", "msg", cmd, "default", ws["output"]])
-            if r.returncode == 0:
-                hidden[ws["output"]] = hide
+    global hidden
+    # there is one panel, so follow the window on the focused workspace
+    wid = next((ws["active_window_id"] for ws in workspaces.values() if ws["is_focused"]), None)
+    hide = wid in marked and was_edges.get(wid, False)
+    if hide != hidden:
+        # 2 = always autohide (releases the reserved space), 0 = never
+        r = subprocess.run(["xfconf-query", "-c", "xfce4-panel", "-p", "/panels/panel-1/autohide-behavior",
+                            "-n", "-t", "uint", "-s", "2" if hide else "0"])
+        if r.returncode == 0:
+            hidden = hide
 
 
 def toggle(*_):
-    r = subprocess.run(["umbriel", "focused-window", "--json"], capture_output=True, text=True)
-    if r.returncode != 0:
+    win = query("focused-window")
+    if not win:
         return
-    win = json.loads(r.stdout)
-    wid, edges = win["id"], win["maximized_to_edges"]
+    wid, edges = win["id"], is_edges(win)
     if wid in marked and edges:
         marked.discard(wid)
         flip = True
     else:
         marked.add(wid)
-        flip = not edges  # already to edges (Mod+M): only hide the bar
+        flip = not edges  # already to edges (Mod+M): only hide the panel
     if flip:
-        subprocess.run(["umbriel", "msg", "window-toggle-maximize-to-edges"])
+        subprocess.run(["niri", "msg", "action", "maximize-window-to-edges", "--id", str(wid)])
     else:
         was_edges[wid] = True
         update()
 
 
+def handle(event, data):
+    if event == "WorkspacesChanged":
+        workspaces.clear()
+        workspaces.update({ws["id"]: ws for ws in data["workspaces"]})
+        refresh_outputs()
+    elif event == "ConfigLoaded":  # the output scale may have changed
+        refresh_outputs()
+    elif event == "WorkspaceActivated":
+        output = workspaces[data["id"]]["output"]
+        for ws in workspaces.values():
+            if ws["output"] == output:
+                ws["is_active"] = ws["id"] == data["id"]
+            if data["focused"]:
+                ws["is_focused"] = ws["id"] == data["id"]
+    elif event == "WorkspaceActiveWindowChanged":
+        workspaces[data["workspace_id"]]["active_window_id"] = data["active_window_id"]
+    elif event == "WindowsChanged":
+        windows.clear()
+        windows.update({w["id"]: w for w in data["windows"]})
+    elif event == "WindowOpenedOrChanged":
+        windows[data["window"]["id"]] = data["window"]
+    elif event == "WindowClosed":
+        windows.pop(data["id"], None)
+    elif event == "WindowLayoutsChanged":
+        for wid, layout in data["changes"]:
+            if wid in windows:
+                windows[wid]["layout"] = layout
+    else:
+        return
+
+    global marked, was_edges
+    now = {wid: is_edges(w) for wid, w in windows.items()}
+    # forget windows that were closed or taken off the edges
+    marked -= {i for i in marked if i not in now or (was_edges.get(i) and not now[i])}
+    was_edges = now
+    update()
+
+
 signal.signal(signal.SIGUSR1, toggle)
-sub = subprocess.Popen(["umbriel", "subscribe", "windows,workspaces"], stdout=subprocess.PIPE, text=True)
+sub = subprocess.Popen(["niri", "msg", "--json", "event-stream"], stdout=subprocess.PIPE, text=True)
 
 for line in sub.stdout:
-    msg = json.loads(line)
-    if msg["event"] == "workspaces":
-        workspaces = msg["data"]
-    else:
-        now = {w["id"]: w["maximized_to_edges"] for w in msg["data"]}
-        # forget windows that were closed or taken off the edges
-        marked -= {i for i in marked if i not in now or (was_edges.get(i) and not now[i])}
-        was_edges = now
-    update()
+    [(event, data)] = json.loads(line).items()
+    handle(event, data)

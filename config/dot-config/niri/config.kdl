@@ -1,5 +1,7 @@
 spawn-sh-at-startup "swayidle -w timeout 300 'gtklock -d' timeout 200 'niri msg action power-off-monitors' after-resume 'niri msg action power-on-monitors' before-sleep 'gtklock -d'"
 spawn-sh-at-startup "niri-float-sticky -title '^Picture-in-Picture$|^Picture in picture$'"
+spawn-at-startup "~/.local/bin/edges-bar"
+spawn-at-startup "~/.local/bin/chrome-wfs"
 
 environment {
     ELECTRON_OZONE_PLATFORM_HINT "auto"
@@ -246,6 +248,9 @@ binds {
     }
     Mod+Alt+F {
         toggle-windowed-fullscreen
+    }
+    Mod+Shift+M {
+        spawn "pkill" "-USR1" "-f" "edges-bar"
     }
     Mod+C {
         center-column
