@@ -58,6 +58,8 @@ intel-media-driver
 intel-ucode
 jq
 kanata
+kvantum
+kvantum-qt5
 lazygit
 less
 lib32-vulkan-intel
@@ -96,7 +98,9 @@ proton-cachyos-slr
 pwvucontrol
 qbittorrent-git
 qt5-wayland
+qt5ct
 qt6-wayland
+qt6ct
 rate-mirrors
 rclone
 resvg

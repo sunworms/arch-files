@@ -6,7 +6,7 @@ Requires=xfce4-panel.service
 [Service]
 Restart=on-failure
 RestartSec=2
-Environment="QT_QPA_PLATFORMTHEME=gtk3"
+Environment="QT_QPA_PLATFORMTHEME=qt6ct"
 ExecStartPre=/usr/bin/gdbus wait --session --timeout 30 org.kde.StatusNotifierWatcher
 ExecStart=/usr/bin/qwarp --start-minimized
 
