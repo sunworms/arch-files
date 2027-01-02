@@ -1,0 +1,39 @@
+layout {
+    background-color "transparent"
+    fullscreen-backdrop-color "#282a36ff"
+
+    focus-ring {
+        active-color "#bd93f9"
+        inactive-color "#44475a"
+        urgent-color "#ff5555"
+    }
+
+    border {
+        active-color "#bd93f9"
+        inactive-color "#44475a"
+        urgent-color "#ff5555"
+    }
+
+    shadow {
+        color "#282a3670"
+        inactive-color "#282a3654"
+    }
+
+    tab-indicator {
+        active-color "#ff79c6"
+        inactive-color "#6272a4"
+        urgent-color "#ff5555"
+    }
+
+    insert-hint {
+        color "#bd93f980"
+    }
+}
+
+recent-windows {
+    highlight {
+        active-color "#bd93f9ff"
+        urgent-color "#ff5555ff"
+        padding 30
+    }
+}

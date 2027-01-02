@@ -618,3 +618,5 @@ window-rule {
 
     default-floating-position x=3000 y=2000
 }
+
+include optional=true "dracula.kdl"
