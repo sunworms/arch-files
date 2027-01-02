@@ -1,3 +1,5 @@
 cloudflare-mesh-bin
-python-pywalfox
+dracula-gtk-theme-full
+niri-float-sticky
+qwarp
 watt-bin

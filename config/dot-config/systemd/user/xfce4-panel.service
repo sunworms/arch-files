@@ -1,0 +1,11 @@
+[Unit]
+Description=Start xfce4-panel
+After=graphical-session.target
+Requires=graphical-session.target
+
+[Service]
+Restart=on-failure
+ExecStart=/usr/bin/xfce4-panel
+
+[Install]
+WantedBy=graphical-session.target

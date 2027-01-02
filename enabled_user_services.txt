@@ -1,3 +1,10 @@
-clear-cache.service
 kanata.service
 rclone-gdrive.service
+awww-daemon.service
+copyq.service
+idle-inhibit.service
+mate-polkit.service
+nm-applet.service
+qwarp.service
+wl-clip-persist.service
+xfce4-panel.service

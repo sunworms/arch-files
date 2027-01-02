@@ -1,0 +1,67 @@
+set default-bg              "rgba(30,31,41,0.85)"
+set default-fg              "#f8f8f2"
+set recolor-lightcolor      "rgba(0,0,0,0)"
+set recolor-darkcolor       "#f8f8f2"
+
+set statusbar-bg            "rgba(58,61,82,0.6)"
+set statusbar-fg            "#bd93f9"
+set inputbar-bg             "rgba(58,61,82,0.6)"
+set inputbar-fg             "#bd93f9"
+
+set notification-bg         "#3a3d52"
+set notification-fg         "#bd93f9"
+set notification-error-bg   "#3a3d52"
+set notification-error-fg   "#ff5555"
+set notification-warning-bg "#3a3d52"
+set notification-warning-fg "#f1fa8c"
+
+set index-bg                "rgba(0,0,0,0)"
+set index-fg                "#f8f8f2"
+set index-active-bg         "#bd93f9"
+set index-active-fg         "#1e1f29"
+set highlight-color         "rgba(214,172,255,0.5)"
+set highlight-active-color  "rgba(255,121,198,0.5)"
+set highlight-fg            "#1e1f29"
+
+set completion-bg           "rgba(58,61,82,0.6)"
+set completion-fg           "#bd93f9"
+set completion-group-bg     "rgba(58,61,82,0.8)"
+set completion-group-fg     "#bd93f9"
+set completion-highlight-fg "#1e1f29"
+set completion-highlight-bg "#bd93f9"
+
+set selection-clipboard clipboard
+set incremental-search true
+set search-hadjust true
+set adjust-open width
+set guioptions none
+
+map [normal]     z zoom in
+map [normal]     Z zoom out
+map [fullscreen] z zoom in
+map [fullscreen] Z zoom out
+
+map [normal]     D toggle_page_mode
+map [fullscreen] D toggle_page_mode
+
+map [normal]     u scroll half-up
+map [normal]     d scroll half-down
+map [fullscreen] u scroll half-up
+map [fullscreen] d scroll half-down
+
+map [normal]     f toggle_fullscreen
+map [fullscreen] f toggle_fullscreen
+
+map [normal]     <C-r> reload
+map [fullscreen] <C-r> reload
+
+map [normal]     b toggle_statusbar
+map [fullscreen] b toggle_statusbar
+
+map [normal]     H adjust_window best-fit
+map [normal]     W adjust_window width
+map [fullscreen] H adjust_window best-fit
+map [fullscreen] W adjust_window width
+
+map [normal]     <A-r> recolor
+map [fullscreen] <A-r> recolor

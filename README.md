@@ -37,6 +37,8 @@ Every boot, `/` and `/home` are recreated from the `@base` and `@home-base` subv
 
 Then run `sudo scripts/switch.sh`.
 
+`~/.config/xfce4` is not persisted, so Xfce's own changes vanish on reboot. To keep one of yours, run `scripts/xfce-save.py` before rebooting or switching, then check `git diff`.
+
 When persisting a new directory, don't list both a parent and its child. Close apps using it before switching, then run `sudo systemctl start <unit>.mount` or reboot. Anything written there before that is lost.
 
 ## New install

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Screen Toolkit
+Comment=Screen capture, annotation, OCR, and utilities
+Exec=/home/sunny/.local/bin/screen-toolkit
+Icon=screen-toolkit
+Terminal=false
+Categories=Utility;Graphics;

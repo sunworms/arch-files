@@ -1,0 +1,12 @@
+[Unit]
+Description=Start CopyQ
+After=graphical-session.target
+Requires=graphical-session.target
+
+[Service]
+Restart=on-failure
+Environment="QT_QPA_PLATFORMTHEME=gtk3"
+ExecStart=/usr/bin/copyq
+
+[Install]
+WantedBy=graphical-session.target

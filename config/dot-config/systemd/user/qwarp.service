@@ -1,0 +1,14 @@
+[Unit]
+Description=Start QWarp
+After=graphical-session.target xfce4-panel.service
+Requires=xfce4-panel.service
+
+[Service]
+Restart=on-failure
+RestartSec=2
+Environment="QT_QPA_PLATFORMTHEME=gtk3"
+ExecStartPre=/usr/bin/gdbus wait --session --timeout 30 org.kde.StatusNotifierWatcher
+ExecStart=/usr/bin/qwarp --start-minimized
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,11 @@
+[Unit]
+Description=Start awww daemon
+After=graphical-session.target
+Requires=graphical-session.target
+
+[Service]
+Restart=on-failure
+ExecStart=/usr/bin/awww-daemon
+
+[Install]
+WantedBy=graphical-session.target

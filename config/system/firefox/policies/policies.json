@@ -204,9 +204,9 @@
         "installation_mode": "normal_installed",
         "install_url": "https://addons.mozilla.org/firefox/downloads/latest/proton-vpn-firefox-extension/latest.xpi"
       },
-      "pywalfox@frewacom.org": {
+      "{b743f56d-1cc1-4048-8ba6-f9c2ab7aa54d}": {
         "installation_mode": "normal_installed",
-        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/pywalfox/latest.xpi"
+        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/dracula-dark-colorscheme/latest.xpi"
       },
       "magnolia@12.34": {
         "installation_mode": "normal_installed",
